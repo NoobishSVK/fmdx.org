@@ -7,7 +7,32 @@
 }
 
 .mission-banner {
-    padding: 30px 100px;
+    padding: 30px 40px;
+}
+
+.mission-lead {
+    font-size: 22px;
+    line-height: 1.4;
+    margin-top: 0;
+}
+
+.mission-body {
+    color: var(--color-disabled);
+    line-height: 1.6;
+}
+
+.mission-cta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid var(--color-main-dark);
+}
+
+.mission-cta p {
+    margin: 0;
 }
 
 .star {
@@ -28,5 +53,9 @@
     }
     .mission-banner {
         padding: 15px 30px;
+    }
+    .mission-cta {
+        flex-direction: column;
+        text-align: center;
     }
 }
