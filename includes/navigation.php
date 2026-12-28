@@ -1,52 +1,61 @@
+<?php
+// The one list of site links, used by the desktop menu, the phone menu and the footer
+$menu = [
+    'About' => [
+        'Our mission' => '/ourmission.php',
+        'Founders' => '/founders.php',
+        'Support us!' => '/supportus.php',
+    ],
+    'Projects' => [
+        'Hardware' => [
+            'ESP32 DAB+ Tuner' => '/projects/esp32-dab.php',
+            'ESP32 TEF FM Tuner' => '/projects/tef6686-esp32.php',
+            'Headless TEF Tuner' => '/projects/headless-tef.php',
+        ],
+        'Software' => [
+            'FM-DX Webserver' => '/projects/webserver.php',
+            'XDR-GTK' => '/projects/xdr-gtk.php',
+            'xdrd' => '/projects/xdrd.php',
+        ],
+    ],
+    'Community' => [
+        'Discord <i class="fa-brands fa-discord m-left-10 text-small"></i>' => 'https://discord.gg/ZAVNdS74mC',
+        'Facebook <i class="fa-brands fa-facebook m-left-10 text-small"></i>' => 'https://www.facebook.com/fmdx.org',
+    ],
+    'Guide' => [
+        'Summary' => '/projects/guide/',
+        'TEF Receivers' => '/projects/guide/receivers.php',
+        'Accessories' => '/projects/guide/accessories.php',
+        'Spare parts' => '/projects/guide/spareparts.php',
+    ],
+    'Miscellaneous' => [
+        'Transmitter Map' => 'https://maps.fmdx.org',
+        'Blog' => 'https://pl.fmdx.org',
+    ],
+];
+
+function menu_links(array $links): string {
+    $html = '';
+    foreach ($links as $label => $url) {
+        $html .= "<li><a href=\"$url\"" . ($url[0] === '/' ? '' : ' target="_blank"') . ">$label</a></li>\n";
+    }
+    return $html;
+}
+?>
 <nav>
     <ul class="hide-phone">
         <li style="margin-right: 32px;"><a href="/index.php" class="flex-container"><img src="/img/logo.png" alt="Logo" height="32px"></a></li>
-        <li>About <i class="fa-solid fa-chevron-down m-left-10 text-small"></i>
+        <?php foreach ($menu as $title => $links): ?>
+        <li><?= $title ?> <i class="fa-solid fa-chevron-down m-left-10 text-small"></i>
             <ul>
-                <li><a href="/ourmission.php">Our mission</a></li>
-                <li><a href="/founders.php">Founders</a></li>
-                <li><a href="/supportus.php">Support us!</a></li>
+                <?php if ($title !== 'Projects') echo menu_links($links); else foreach ($links as $group => $sublinks): ?>
+                <li><?= $group ?> <i class="fa-solid fa-chevron-right text-small" style="right: 15px; top:15px; position:absolute;"></i>
+                    <ul><?= menu_links($sublinks) ?></ul>
+                </li>
+                <?php endforeach; ?>
             </ul>
         </li>
-        <li>Projects <i class="fa-solid fa-chevron-down m-left-10 text-small"></i>
-            <ul>
-                <li>Hardware <i class="fa-solid fa-chevron-right text-small" style="right: 15px; top:15px; position:absolute;"></i>
-                    <ul>
-                        <li><a href="/projects/esp32-dab.php">ESP32 DAB+ Tuner</a></li>
-                        <li><a href="/projects/tef6686-esp32.php">ESP32 TEF FM Tuner</a></li>
-                        <li><a href="/projects/headless-tef.php">Headless TEF Tuner</a></li>
-                    </ul>
-                </li>
-                <li>Software <i class="fa-solid fa-chevron-right text-small" style="right: 15px; top:15px; position:absolute;"></i>
-                    <ul>
-                        <li><a href="/projects/webserver.php">FM-DX Webserver</a></li>
-                        <li><a href="/projects/xdr-gtk.php">XDR-GTK</a></li>
-                        <li><a href="/projects/xdrd.php">xdrd</a></li>
-                    </ul>
-                </li>
-            </ul> 
-        </li>
-        <!--<li class="disabled">Database</li>-->
-        <li>Community <i class="fa-solid fa-chevron-down m-left-10 text-small"></i>
-            <ul>
-                <li><a href="https://discord.gg/ZAVNdS74mC" target="_blank" style="text-decoration: none;">Discord  <i class="fa-brands fa-discord m-left-10 text-small"></i></a></li>
-                <li><a href="https://www.facebook.com/fmdx.org" target="_blank" style="text-decoration: none;">Facebook  <i class="fa-brands fa-facebook m-left-10 text-small"></i></a></li>
-            </ul>
-        </li>
-        <li>Guide <i class="fa-solid fa-chevron-down m-left-10 text-small"></i>
-            <ul>
-                <li><a href="/projects/guide/">Summary</a></li>
-                <li><a href="/projects/guide/receivers.php">TEF Receivers</a></li>
-                <li><a href="/projects/guide/accessories.php">Accessories</a></li>
-                <li><a href="/projects/guide/spareparts.php">Spare parts</a></li>
-            </ul> 
-        </li>
-        <li>Miscellaneous <i class="fa-solid fa-chevron-down m-left-10 text-small"></i>
-            <ul>
-                <li><a href="https://maps.fmdx.org" target="_blank">Transmitter Map</a></li>
-                <li><a href="https://pl.fmdx.org" target="_blank">Blog</a></li>
-            </ul> 
-        </li>
+        <?php endforeach; ?>
         <li class="disabled">Login</li>
     </ul>
 
@@ -61,50 +70,14 @@
     <span></span>
     <ul id="menu">
         <li><a href="/index.php">Home</a></li>
+        <?php foreach ($menu as $title => $links): ?>
         <li class="menu-item">
-            <div class="onclick-menu">About  <i class="fa-solid fa-chevron-down m-left-10"></i></div>
+            <div class="onclick-menu"><?= $title ?>  <i class="fa-solid fa-chevron-down m-left-10"></i></div>
             <ul class="onclick-menu-content">
-                <li><a href="/ourmission.php">Our mission</a></li>
-                <li><a href="/founders.php">Founders</a></li>
-                <li><a href="/supportus.php">Support us!</a></li>
+                <?= $title === 'Projects' ? implode('<li></li>', array_map('menu_links', $links)) : menu_links($links) ?>
             </ul>
         </li>
-        <li class="menu-item">
-            <div class="onclick-menu">Community  <i class="fa-solid fa-chevron-down m-left-10"></i></div>
-            <ul class="onclick-menu-content">
-                <li><a href="https://discord.gg/ZAVNdS74mC" target="_blank" style="text-decoration: none;">Discord  <i class="fa-brands fa-discord m-left-10 text-small"></i></a></li>
-                <li><a href="https://www.facebook.com/fmdx.org" target="_blank" style="text-decoration: none;">Facebook  <i class="fa-brands fa-facebook m-left-10 text-small"></i></a></li>
-            </ul>
-        </li>
-        <li class="menu-item">
-            <div class="onclick-menu">Projects  <i class="fa-solid fa-chevron-down m-left-10"></i></div>
-            <ul class="onclick-menu-content">
-                <li><a href="/projects/esp32-dab.php">ESP32 DAB+ Tuner</a></li>
-                <li><a href="/projects/tef6686-esp32.php">ESP32 TEF FM Tuner</a></li>
-                <li><a href="/projects/headless-tef.php">Headless TEF Tuner</a></li>
-                <li></li>
-                <li><a href="/projects/webserver.php">FM-DX Webserver</a></li>
-                <li><a href="/projects/xdr-gtk.php">XDR-GTK</a></li>
-                <li><a href="/projects/xdrd.php">xdrd</a></li>
-            </ul>
-        </li>
-        <!--<li class="disabled">Database</li>-->
-        <li class="menu-item">
-            <div class="onclick-menu">Guide  <i class="fa-solid fa-chevron-down m-left-10"></i></div>
-            <ul class="onclick-menu-content">
-                <li><a href="/projects/guide/">Summary</a></li>
-                <li><a href="/projects/guide/receivers.php">TEF Receivers</a></li>
-                <li><a href="/projects/guide/accessories.php">Accessories</a></li>
-                <li><a href="/projects/guide/spareparts.php">Spare parts</a></li>
-            </ul>
-        </li>
-        <li class="menu-item">
-        <div class="onclick-menu">Miscellaneous  <i class="fa-solid fa-chevron-down m-left-10"></i></div>
-            <ul class="onclick-menu-content">
-                <li><a href="https://maps.fmdx.org" target="_blank">Transmitter Map</a></li>
-                <li><a href="https://pl.fmdx.org" target="_blank">Blog</a></li>
-            </ul>
-        </li>
+        <?php endforeach; ?>
     </ul>
 </div>
 

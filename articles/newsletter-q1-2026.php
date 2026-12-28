@@ -1,9 +1,7 @@
 <?php
-// Old direct links (/articles/x.php) redirect to the article page
-if (realpath($_SERVER['SCRIPT_FILENAME']) === __FILE__) { header('Location: /article.php?article=' . basename(__FILE__, '.php'), true, 301); exit; }
+require_once __DIR__ . '/../includes/article-base.php';
 
-// Define a class to hold article info and render HTML
-$article = new class {
+$article = new class extends Article {
     public $title = 'Newsletter - Q1 2026';
     public $author = 'Noobish';
     public $date = '3rd April 2026';
@@ -11,21 +9,8 @@ $article = new class {
     public $description = 'It\'s the first time this year for a newsletter! So much stuff has happened in 2026 so far, let\'s get through it together. ';
     public $cover = 'https://i.ibb.co/p7gF7YB/image-psd.png';
 
-    public function render() {
+    public function body() {
         ?>
-        <article class="panel panel-big text-center">
-            <div class="panel-title flex-container" style="background-image: url('<?= htmlspecialchars($this->cover) ?>');">
-                <div style="width: 100%;">
-                    <h2><?= htmlspecialchars($this->title) ?></h2>
-                    <p class="text-small-12 m-0">by <?= htmlspecialchars($this->author) ?><br>
-                    <?= htmlspecialchars($this->date) ?></p>
-                </div>
-                <div style="width: 100px;font-size:60px;" class="hide-phone">
-                <?= $this->emoji ?>
-                </div>
-            </div>
-
-            <div class="article-content">
                 <p class="text-left"><?= htmlspecialchars($this->description) ?></p>
 
                 <p class="text-left">We'd like to apologize for this newsletter covering a bigger timeframe than usual (3 months instead of the usual 2) due to time constraints,
@@ -128,11 +113,6 @@ $article = new class {
                 <br>
                 <img src="/img/logo.png" width="100" alt="OpenRadio Logo">
                 <p>If you have any feedback (positive or negative), please let us know through our Discord server or via e-mail to founders! And as per usual, see you next month.</p>
-                <br>
-                <hr>
-                <?php $author = 'Marek Farkaš (Noobish)'; $donate = 'noobish'; include($_SERVER["DOCUMENT_ROOT"]."/includes/author.php"); ?>
-            </div>
-        </article>
         <?php
     }
 };

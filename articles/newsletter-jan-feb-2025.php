@@ -1,8 +1,7 @@
 <?php
-// Old direct links (/articles/x.php) redirect to the article page
-if (realpath($_SERVER['SCRIPT_FILENAME']) === __FILE__) { header('Location: /article.php?article=' . basename(__FILE__, '.php'), true, 301); exit; }
+require_once __DIR__ . '/../includes/article-base.php';
 
-$article = new class {
+$article = new class extends Article {
     public $title = 'Newsletter - January & February 2025';
     public $author = 'Noobish';
     public $date = '7th March 2025';
@@ -10,21 +9,8 @@ $article = new class {
     public $description = 'Hello! Long time no see, 2025 is off to a wild start and there are lots of things to cover - achievements, updates and more. Let\'s dive in.';
     public $cover = 'https://i.imgur.com/gQmwMry.jpeg';
 
-    public function render() {
+    public function body() {
         ?>
-        <article class="panel panel-big text-center">
-            <div class="panel-title flex-container" style="background-image: url('<?= htmlspecialchars($this->cover) ?>');">
-                <div style="width: 100%;">
-                    <h2><?= htmlspecialchars($this->title) ?></h2>
-                    <p class="text-small-12 m-0">by <?= htmlspecialchars($this->author) ?><br>
-                    <?= htmlspecialchars($this->date) ?></p>
-                </div>
-                <div style="width: 100px;font-size:60px;" class="hide-phone">
-                <?= $this->emoji ?>
-                </div>
-            </div>
-
-            <div class="article-content">
                         <p class="text-left">Hello! Long time no see, 2025 is off to a wild start and there are lots of things to cover - achievements, updates and more. Let's dive in.</p>
 
                         <h3 class="color-main">Achievements</h3>
@@ -70,11 +56,6 @@ $article = new class {
                         <br>
                         <img src="/img/logo.png" width="100" alt="OpenRadio Logo">
                         <p>If you have any feedback (positive or negative), please let us know through our Discord server or via e-mail to founders! And as per usual, see you next month.</p>
-                        <br>
-                        <hr>
-                        <?php $author = 'Marek Farkaš (Noobish)'; $donate = 'noobish'; include($_SERVER["DOCUMENT_ROOT"]."/includes/author.php"); ?>
-                        </div>
-        </article>
         <?php
     }
 };

@@ -1,19 +1,14 @@
 <?php
-$api_url = "https://servers.fmdx.org/api/";
-// Short timeout + no warnings: a slow/down API (or missing openssl locally) must not break the page
-$response = @file_get_contents($api_url, false, stream_context_create(['http' => ['timeout' => 3]]));
-$data = json_decode($response ?: '', true);
-$array_length = isset($data['dataset']) ? count($data['dataset']) : '?';
-
 include_once $_SERVER['DOCUMENT_ROOT'] . '/includes/tools/bmac.php';
 include_once $_SERVER['DOCUMENT_ROOT'] . '/includes/tools/get_muf.php';
+include_once $_SERVER['DOCUMENT_ROOT'] . '/includes/tools/get_webserver_count.php';
 $muf = get_muf();
 ?>
 
 <aside>
     <div class="panel panel-small link-external">
         <h2>Webservers online</h2>
-        <div class="text-big text-center text-bold"><?php echo $array_length; ?></div>
+        <div class="text-big text-center text-bold"><?= get_webserver_count() ?></div>
         <a href="https://servers.fmdx.org" target="_blank"><div class="link-external-button"><i class="fa-solid fa-chevron-right p-5"></i></div></a>
     </div>
 

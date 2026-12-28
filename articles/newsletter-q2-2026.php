@@ -1,9 +1,7 @@
 <?php
-// Old direct links (/articles/x.php) redirect to the article page
-if (realpath($_SERVER['SCRIPT_FILENAME']) === __FILE__) { header('Location: /article.php?article=' . basename(__FILE__, '.php'), true, 301); exit; }
+require_once __DIR__ . '/../includes/article-base.php';
 
-// Define a class to hold article info and render HTML
-$article = new class {
+$article = new class extends Article {
     public $title = 'Newsletter - Q2 2026';
     public $author = 'Noobish';
     public $date = '21st June 2026';
@@ -11,21 +9,8 @@ $article = new class {
     public $description = 'As we are approaching the middle of the year, it\'s time for a newsletter. Let\'s see what\'s new!';
     public $cover = 'https://i.ibb.co/q3qd28X6/banner.jpg';
 
-    public function render() {
+    public function body() {
         ?>
-        <article class="panel panel-big text-center">
-            <div class="panel-title flex-container" style="background-image: url('<?= htmlspecialchars($this->cover) ?>');">
-                <div style="width: 100%;">
-                    <h2><?= htmlspecialchars($this->title) ?></h2>
-                    <p class="text-small-12 m-0">by <?= htmlspecialchars($this->author) ?><br>
-                    <?= htmlspecialchars($this->date) ?></p>
-                </div>
-                <div style="width: 100px;font-size:60px;" class="hide-phone">
-                <?= $this->emoji ?>
-                </div>
-            </div>
-
-            <div class="article-content">
                 <p class="text-left"><?= htmlspecialchars($this->description) ?></p>
                 <h3 class="color-main">Sporadic-E season time!</h3>
 
@@ -94,11 +79,6 @@ $article = new class {
                 <br>
                 <img src="/img/logo.png" width="100" alt="OpenRadio Logo">
                 <p>If you have any feedback (positive or negative), please let us know through our Discord server or via e-mail to founders! And as per usual, see you next month.</p>
-                <br>
-                <hr>
-                <?php $author = 'Marek Farkaš (Noobish)'; $donate = 'noobish'; include($_SERVER["DOCUMENT_ROOT"]."/includes/author.php"); ?>
-            </div>
-        </article>
         <?php
     }
 };

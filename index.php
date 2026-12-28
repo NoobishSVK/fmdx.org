@@ -1,19 +1,9 @@
 <?php
-include 'includes/article-header.php'; 
+include 'includes/article-base.php';
+$pageHeading = '<h1>Welcome to <span class="color-main text-bold">FMDX.org</span>!</h1>';
+$showChips = true;
+include 'includes/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-    <?php include 'includes/header.php';?>
-    
-    <body>
-        <div id="wrapper">
-            <?php include 'includes/navigation.php';?>
-            <div class="flex-container flex-center">
-                <div class="tx-icon"></div>
-                <h1>Welcome to <span class="color-main text-bold">FMDX.org</span>!</h1>
-            </div>
-            <div class="flex-container">
-                <main>
                     <div class="panel panel-big mission-banner" style="margin-bottom: 20px">
                         <p class="mission-lead">Welcome to <span class="color-main text-bold">FMDX.org</span>, the hub for our worldwide community of DXers dedicated to open-source projects.</p>
 
@@ -33,11 +23,4 @@ include 'includes/article-header.php';
                     <?php if ($total > 5): ?>
                         <button id="more-news" class="btn-small btn-panel" data-total="<?= $total ?>"><i class="fas fa-angles-down"></i> Read more news</button>
                     <?php endif; ?>
-                </main> 
-                <?php include 'includes/sidepanels.php';?>
-            </div>
-            <?php include 'includes/chips.php';?>
-        </div>
-        <?php include 'includes/footer.php';?>
-    </body>
-</html>
+<?php include 'includes/footer.php'; ?>

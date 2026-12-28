@@ -1,14 +1,14 @@
 <?php
-// Old direct links (/articles/x.php) redirect to the article page
-if (realpath($_SERVER['SCRIPT_FILENAME']) === __FILE__) { header('Location: /article.php?article=' . basename(__FILE__, '.php'), true, 301); exit; }
+require_once __DIR__ . '/../includes/article-base.php';
 
-$article = new class {
+$article = new class extends Article {
     public $title = 'Newsletter Q4 2026 + A little surprise from us!';
     public $author = 'Noobish';
     public $date = '23 Dec 2026';
     public $emoji = '🎁';
     public $description = "Christmas is almost here, and so is the last article of the year. This quarter was mostly about things you don't see at first glance, with one big exception. That one gets its own wrapping paper further below, so grab a hot drink and let's get to it. ";
     public $cover = 'https://i.postimg.cc/GpLX1p8P/tefff.jpg';
+    public $prose = true;
 
     // Shown on the first and last slide, for all chip changes together
     public $credits = '<strong>Mateuszz</strong>, <strong>techkrzysiek</strong> (creator of MagicDAB) and <strong>PE5PVB</strong> (Sjef Verhoeven)';
@@ -81,80 +81,8 @@ $article = new class {
         ],
     ];
 
-    public function render() {
-        $total = array_sum(array_map('count', $this->groups));
-        $n = 0;
-        $fmt = fn($k) => $k >= 1000 ? rtrim(rtrim(number_format($k / 1000, 3, '.', ''), '0'), '.') . ' MHz' : $k . ' kHz';
+    public function body() {
         ?>
-        <style>
-            /* Scoped to this article only */
-            /* Fixed frame: slides scroll inside .tef-stage, nav sits below it, page behind is locked */
-            #tef-reveal { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--color-bg); backdrop-filter: blur(10px); color: white; overflow: hidden; }
-            #tef-reveal[open] { display: flex; flex-direction: column; }
-            #tef-reveal .tef-stage { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 80px 20px 20px; }
-            body:has(#tef-reveal[open]) { overflow: hidden; }
-            #tef-reveal::backdrop { background: transparent; }
-            #tef-reveal .tef-close { position: fixed; top: 20px; right: 20px; z-index: 2; }
-            #tef-reveal .tef-slide { display: none; flex-direction: column; max-width: 1000px; margin: 0 auto; text-align: center; }
-            #tef-reveal .tef-slide.active { display: flex; animation: tef-in 0.5s ease both; }
-            #tef-reveal .tef-hero { font-size: clamp(40px, 8vw, 96px); font-weight: 100; margin: 0.2em 0; line-height: 1; }
-            #tef-reveal .tef-slide h2 { font-size: clamp(30px, 5vw, 56px); margin: 0.2em 0; }
-            #tef-reveal .tef-real, #tef-reveal .revealed .tef-teaser { display: none; }
-            #tef-reveal .revealed .tef-real { display: inline; animation: tef-pop 0.5s ease both; }
-            #tef-reveal .tef-ba { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 30px; }
-            #tef-reveal .tef-ba .panel { padding: 20px 30px; min-height: 180px; display: flex; flex-direction: column; justify-content: center; align-items: center; font-size: 20px; }
-            #tef-reveal .tef-label { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.6; margin-bottom: 10px; }
-            #tef-reveal .tef-after-text { display: none; }
-            #tef-reveal .revealed .tef-after { border-color: var(--color-main); }
-            #tef-reveal .revealed .tef-reveal-btn { display: none; }
-            #tef-reveal .revealed .tef-after-text { display: block; animation: tef-pop 0.5s ease both; }
-            /* Band range chart */
-            #tef-reveal .tef-range { margin-top: 30px; text-align: left; }
-            #tef-reveal .tef-row { display: flex; align-items: center; gap: 15px; margin: 10px 0; }
-            #tef-reveal .tef-row > span { width: 90px; flex: none; text-align: right; font-size: 13px; text-transform: uppercase; opacity: 0.6; }
-            #tef-reveal .tef-track { position: relative; flex: 1; height: 34px; background: var(--color-edge); border-radius: 8px; }
-            #tef-reveal .tef-bar { position: absolute; top: 0; bottom: 0; border-radius: 8px; background: var(--color-disabled); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; white-space: nowrap; }
-            #tef-reveal .tef-row.after .tef-bar { background: var(--color-main); color: var(--color-1); transform-origin: left; }
-            #tef-reveal .tef-row.gaps .tef-bar { background: repeating-linear-gradient(45deg, var(--color-main) 0 8px, transparent 8px 14px); color: white; }
-            #tef-reveal .tef-slide:not(.revealed) .tef-row.after { visibility: hidden; }
-            #tef-reveal .revealed .tef-row.after .tef-bar { animation: tef-grow 0.8s ease both; }
-            #tef-reveal .tef-ticks { position: relative; height: 20px; margin-left: 105px; font-size: 12px; opacity: 0.5; }
-            #tef-reveal .tef-ticks span { position: absolute; transform: translateX(-50%); }
-            /* Screenshot sits in the before/after grid, as its own column once revealed */
-            /* Screenshot row: space is reserved up front, so revealing it doesn't move the slide */
-            #tef-reveal .tef-shot { visibility: hidden; max-width: 100%; height: 30vh; object-fit: contain; margin: 30px auto 0; border-radius: 15px; opacity: 0.85; }
-            #tef-reveal .revealed .tef-shot { visibility: visible; animation: tef-pop 0.5s ease both; }
-            /* Summary */
-            #tef-reveal .tef-groups { display: grid; gap: 20px; text-align: left; }
-            #tef-reveal .tef-groups .panel { padding: 5px 25px; }
-            #tef-reveal .tef-groups h3 { margin: 0.6em 0 0.2em; }
-            #tef-reveal .tef-groups ul { list-style: none; padding: 0; }
-            #tef-reveal .tef-groups li { display: flex; justify-content: space-between; gap: 20px; padding: 6px 0; border-top: 1px solid var(--color-edge); }
-            #tef-reveal li { margin: 0.5em 0; line-height: 1.4; }
-            /* Navigation */
-            #tef-reveal .tef-nav { flex: none; padding: 15px 20px 20px; display: flex; justify-content: center; align-items: center; gap: 30px; font-size: 20px; }
-            #tef-reveal .tef-nav .btn-small { min-height: 64px; min-width: 110px; font-size: 26px; }
-            #tef-reveal .tef-confetti { position: fixed; top: -20px; width: 8px; height: 14px; pointer-events: none; animation: tef-fall 2.5s linear forwards; }
-            @keyframes tef-in { from { opacity: 0; transform: translateY(20px); } }
-            @keyframes tef-pop { from { opacity: 0; transform: scale(0.8); } }
-            @keyframes tef-grow { from { transform: scaleX(0); } }
-            @keyframes tef-fall { to { transform: translateY(110vh) rotate(720deg); } }
-            @media (prefers-reduced-motion: reduce) { #tef-reveal * { animation: none !important; } }
-        </style>
-
-        <article class="panel panel-big text-center">
-            <div class="panel-title flex-container" style="background-image: url('<?= htmlspecialchars($this->cover) ?>');">
-                <div style="width: 100%;">
-                    <h2><?= htmlspecialchars($this->title) ?></h2>
-                    <p class="text-small-12 m-0">by <?= htmlspecialchars($this->author) ?><br>
-                    <?= htmlspecialchars($this->date) ?></p>
-                </div>
-                <div style="width: 100px;font-size:60px;" class="hide-phone">
-                <?= $this->emoji ?>
-                </div>
-            </div>
-
-            <div class="article-content article-prose">
                 <p class="text-left"><?= htmlspecialchars($this->description) ?></p>
 
                 <h3 class="color-main">Christmas giveaways on Discord</h3>
@@ -221,10 +149,72 @@ $article = new class {
                 <br>
                 <img src="/img/logo.png" width="100" alt="FMDX.org Logo">
                 <p>If you have any feedback (positive or negative), please let us know through our Discord server or via e-mail to founders!</p>
-                <br><hr>
-                <?php $author = 'Marek Farkaš (Noobish)'; $donate = 'noobish'; include($_SERVER["DOCUMENT_ROOT"]."/includes/author.php"); ?>
-            </div>
-        </article>
+        <?php
+    }
+
+    // The article itself plus the fullscreen presentation
+    public function render() {
+        $total = array_sum(array_map('count', $this->groups));
+        $n = 0;
+        $fmt = fn($k) => $k >= 1000 ? rtrim(rtrim(number_format($k / 1000, 3, '.', ''), '0'), '.') . ' MHz' : $k . ' kHz';
+        ?>
+        <style>
+            /* Scoped to this article only */
+            /* Fixed frame: slides scroll inside .tef-stage, nav sits below it, page behind is locked */
+            #tef-reveal { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: var(--color-bg); backdrop-filter: blur(10px); color: white; overflow: hidden; }
+            #tef-reveal[open] { display: flex; flex-direction: column; }
+            #tef-reveal .tef-stage { flex: 1; overflow-y: auto; overscroll-behavior: contain; padding: 80px 20px 20px; }
+            body:has(#tef-reveal[open]) { overflow: hidden; }
+            #tef-reveal::backdrop { background: transparent; }
+            #tef-reveal .tef-close { position: fixed; top: 20px; right: 20px; z-index: 2; }
+            #tef-reveal .tef-slide { display: none; flex-direction: column; max-width: 1000px; margin: 0 auto; text-align: center; }
+            #tef-reveal .tef-slide.active { display: flex; animation: tef-in 0.5s ease both; }
+            #tef-reveal .tef-hero { font-size: clamp(40px, 8vw, 96px); font-weight: 100; margin: 0.2em 0; line-height: 1; }
+            #tef-reveal .tef-slide h2 { font-size: clamp(30px, 5vw, 56px); margin: 0.2em 0; }
+            #tef-reveal .tef-real, #tef-reveal .revealed .tef-teaser { display: none; }
+            #tef-reveal .revealed .tef-real { display: inline; animation: tef-pop 0.5s ease both; }
+            #tef-reveal .tef-ba { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 30px; }
+            #tef-reveal .tef-ba .panel { padding: 20px 30px; min-height: 180px; display: flex; flex-direction: column; justify-content: center; align-items: center; font-size: 20px; }
+            #tef-reveal .tef-label { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; opacity: 0.6; margin-bottom: 10px; }
+            #tef-reveal .tef-after-text { display: none; }
+            #tef-reveal .revealed .tef-after { border-color: var(--color-main); }
+            #tef-reveal .revealed .tef-reveal-btn { display: none; }
+            #tef-reveal .revealed .tef-after-text { display: block; animation: tef-pop 0.5s ease both; }
+            /* Band range chart */
+            #tef-reveal .tef-range { margin-top: 30px; text-align: left; }
+            #tef-reveal .tef-row { display: flex; align-items: center; gap: 15px; margin: 10px 0; }
+            #tef-reveal .tef-row > span { width: 90px; flex: none; text-align: right; font-size: 13px; text-transform: uppercase; opacity: 0.6; }
+            #tef-reveal .tef-track { position: relative; flex: 1; height: 34px; background: var(--color-edge); border-radius: 8px; }
+            #tef-reveal .tef-bar { position: absolute; top: 0; bottom: 0; border-radius: 8px; background: var(--color-disabled); display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; white-space: nowrap; }
+            #tef-reveal .tef-row.after .tef-bar { background: var(--color-main); color: var(--color-1); transform-origin: left; }
+            #tef-reveal .tef-row.gaps .tef-bar { background: repeating-linear-gradient(45deg, var(--color-main) 0 8px, transparent 8px 14px); color: white; }
+            #tef-reveal .tef-slide:not(.revealed) .tef-row.after { visibility: hidden; }
+            #tef-reveal .revealed .tef-row.after .tef-bar { animation: tef-grow 0.8s ease both; }
+            #tef-reveal .tef-ticks { position: relative; height: 20px; margin-left: 105px; font-size: 12px; opacity: 0.5; }
+            #tef-reveal .tef-ticks span { position: absolute; transform: translateX(-50%); }
+            /* Screenshot sits in the before/after grid, as its own column once revealed */
+            /* Screenshot row: space is reserved up front, so revealing it doesn't move the slide */
+            #tef-reveal .tef-shot { visibility: hidden; max-width: 100%; height: 30vh; object-fit: contain; margin: 30px auto 0; border-radius: 15px; opacity: 0.85; }
+            #tef-reveal .revealed .tef-shot { visibility: visible; animation: tef-pop 0.5s ease both; }
+            /* Summary */
+            #tef-reveal .tef-groups { display: grid; gap: 20px; text-align: left; }
+            #tef-reveal .tef-groups .panel { padding: 5px 25px; }
+            #tef-reveal .tef-groups h3 { margin: 0.6em 0 0.2em; }
+            #tef-reveal .tef-groups ul { list-style: none; padding: 0; }
+            #tef-reveal .tef-groups li { display: flex; justify-content: space-between; gap: 20px; padding: 6px 0; border-top: 1px solid var(--color-edge); }
+            #tef-reveal li { margin: 0.5em 0; line-height: 1.4; }
+            /* Navigation */
+            #tef-reveal .tef-nav { flex: none; padding: 15px 20px 20px; display: flex; justify-content: center; align-items: center; gap: 30px; font-size: 20px; }
+            #tef-reveal .tef-nav .btn-small { min-height: 64px; min-width: 110px; font-size: 26px; }
+            #tef-reveal .tef-confetti { position: fixed; top: -20px; width: 8px; height: 14px; pointer-events: none; animation: tef-fall 2.5s linear forwards; }
+            @keyframes tef-in { from { opacity: 0; transform: translateY(20px); } }
+            @keyframes tef-pop { from { opacity: 0; transform: scale(0.8); } }
+            @keyframes tef-grow { from { transform: scaleX(0); } }
+            @keyframes tef-fall { to { transform: translateY(110vh) rotate(720deg); } }
+            @media (prefers-reduced-motion: reduce) { #tef-reveal * { animation: none !important; } }
+        </style>
+
+        <?php parent::render(); ?>
 
         <dialog id="tef-reveal" aria-label="TEF668x upgrade presentation">
             <form method="dialog"><button class="btn-small tef-close" aria-label="Close"><i class="fa-solid fa-xmark"></i></button></form>

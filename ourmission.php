@@ -1,18 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
 <?php
-    $pageTitle = 'Our Mission';
-    include 'includes/header.php';
-    ?>
-    <body>
-        <?php include 'includes/navigation.php';?>
-        <div id="wrapper">
-            <div class="flex-container flex-center">
-                <div class="tx-icon"></div>
-                <h1 class="m-0"><span class="color-main text-bold">FMDX.org</span> </h1>
-            </div>
-            <div class="flex-container">
-                <main>
+$pageTitle = 'Our Mission';
+include 'includes/header.php';
+?>
                     <div class="panel panel-big text-center" style="padding: 30px 50px;">
                         <h2>Our mission</h2>
 
@@ -30,10 +19,4 @@
                         <p class="text-left">You might be curious about how we finance FMDX.org and its projects.<br>
                         Primarily, we fund these projects with our own resources while keeping expenses as low as possible. However, we thrive thanks to your generous donations. For more detailed information on how these funds are utilized, please click <a href="/supportus.php" class="text-bold">here</a>.</p>
                     </div>
-                </main> 
-                <?php include 'includes/sidepanels.php';?>
-            </div>
-        </div>
-        <?php include 'includes/footer.php';?>
-    </body>
-</html>
+<?php include 'includes/footer.php'; ?>

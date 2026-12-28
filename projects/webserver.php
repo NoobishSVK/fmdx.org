@@ -1,18 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
 <?php
-    $pageTitle = 'FM-DX Webserver';
-    include($_SERVER['DOCUMENT_ROOT'].'/includes/header.php');
-    ?>
-    <body>
-        <?php include($_SERVER['DOCUMENT_ROOT'].'/includes/navigation.php');?>
-        <div id="wrapper">
-            <div class="flex-container flex-center">
-                <div class="tx-icon"></div>
-                <h1 class="m-0"><span class="color-main text-bold">FMDX.org</span> </h1>
-            </div>
-            <div class="flex-container">
-                <main>
+$pageTitle = 'FM-DX Webserver';
+include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php';
+?>
                     <div class="panel panel-big text-center" style="padding: 30px 50px;">
                         <h2>FM-DX Webserver</h2>
                         <p class="text-left">FM-DX Webserver, an innovative project by <a href="/founders.php" class="text-bold color-main">Marek Farkaš (Noobish)</a>, enables users to remotely connect to other users’ receivers and explore their frequency bands as if they were on-site.</p>
@@ -53,10 +42,4 @@
                         <hr>
                         <?php $author = 'Marek Farkaš (Noobish) & the FMDX community'; $donate = 'noobish'; include($_SERVER["DOCUMENT_ROOT"]."/includes/author.php"); ?>
                     </div>
-                </main> 
-                <?php include($_SERVER['DOCUMENT_ROOT'].'/includes/sidepanels.php');?>
-            </div>
-        </div>
-        <?php include($_SERVER['DOCUMENT_ROOT'].'/includes/footer.php');?>
-    </body>
-</html>
+<?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>

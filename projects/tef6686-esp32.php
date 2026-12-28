@@ -1,18 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
 <?php
-    $pageTitle = 'TEF6686 ESP32 Tuner';
-    include($_SERVER['DOCUMENT_ROOT'].'/includes/header.php');
-    ?>
-    <body>
-        <?php include($_SERVER['DOCUMENT_ROOT'].'/includes/navigation.php');?>
-        <div id="wrapper">
-            <div class="flex-container flex-center">
-                <div class="tx-icon"></div>
-                <h1 class="m-0"><span class="color-main text-bold">FMDX.org</span> </h1>
-            </div>
-            <div class="flex-container">
-                <main>
+$pageTitle = 'TEF6686 ESP32 Tuner';
+include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php';
+?>
                     <div class="panel panel-big text-center" style="padding: 30px 50px;">
                         <h2>ESP32 TEF FM Receiver</h2>
                         <p class="text-left">The ESP32 TEF6686 tuner, developed by <a href="/founders.php" class="text-bold color-main">Sjef Verhoeven (PE5PVB)</a>, is a DIY project featuring a comprehensive DSP AM/FM receiver with a TFT color screen. This project uses the ESP32 microcontroller and a high-quality TEF6686 chip.
@@ -35,10 +24,4 @@
                         <hr>
                         <?php $author = 'Sjef Verhoeven (PE5PVB)'; $donate = 'pe5pvb'; include($_SERVER["DOCUMENT_ROOT"]."/includes/author.php"); ?>
                     </div>
-                </main> 
-                <?php include($_SERVER['DOCUMENT_ROOT'].'/includes/sidepanels.php');?>
-            </div>
-        </div>
-        <?php include($_SERVER['DOCUMENT_ROOT'].'/includes/footer.php');?>
-    </body>
-</html>
+<?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>

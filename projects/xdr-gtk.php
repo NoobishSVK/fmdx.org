@@ -1,18 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
 <?php
-    $pageTitle = 'XDR-GTK';
-    include($_SERVER['DOCUMENT_ROOT'].'/includes/header.php');
-    ?>
-    <body>
-        <?php include($_SERVER['DOCUMENT_ROOT'].'/includes/navigation.php');?>
-        <div id="wrapper">
-            <div class="flex-container flex-center">
-                <div class="tx-icon"></div>
-                <h1 class="m-0"><span class="color-main text-bold">FMDX.org</span> </h1>
-            </div>
-            <div class="flex-container">
-                <main>
+$pageTitle = 'XDR-GTK';
+include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php';
+?>
                     <div class="panel panel-big text-center" style="padding: 30px 50px;">
                         <h2>XDR-GTK</h2>
                         <p class="text-left">XDR-GTK is a versatile, cross-platform application developed by <a href="/founders.php" class="text-bold color-main">Konrad Kosmatka (kkonradpl)</a> and Mateusz Walkowiak (Hyper DX). Designed for use with the XDR-F1HD radio tuner equipped with the XDR-I2C modification, it also supports TEF-6686 tuners. 
@@ -37,10 +26,4 @@
                         <hr>
                         <?php $author = 'Konrad Kosmatka (kkonradpl)'; $donate = 'fmdx'; include($_SERVER["DOCUMENT_ROOT"]."/includes/author.php"); ?>
                     </div>
-                </main> 
-                <?php include($_SERVER['DOCUMENT_ROOT'].'/includes/sidepanels.php');?>
-            </div>
-        </div>
-        <?php include($_SERVER['DOCUMENT_ROOT'].'/includes/footer.php');?>
-    </body>
-</html>
+<?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>

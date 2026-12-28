@@ -1,18 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
 <?php
-    $pageTitle = 'TEF Guide - Accessories';
-    include($_SERVER['DOCUMENT_ROOT'].'/includes/header.php');
-    ?>
-    <body>
-        <?php include($_SERVER['DOCUMENT_ROOT'].'/includes/navigation.php');?>
-        <div id="wrapper">
-            <div class="flex-container flex-center">
-                <div class="tx-icon"></div>
-                <h1 class="m-0"><span class="color-main text-bold">FMDX.org</span> </h1>
-            </div>
-            <div class="flex-container">
-                <main>
+$pageTitle = 'TEF Guide - Accessories';
+include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php';
+?>
                     <div class="panel panel-big text-center" style="padding: 30px 50px;">
                         <h2>TEF Guide - Accessories</h2>
                         <p class="text-left">Guide for accessories is coming soon. Stay tuned!</p>
@@ -27,11 +16,5 @@
                         <hr>
                         <?php $author = 'Marek Farkaš (Noobish)'; $donate = 'noobish'; include($_SERVER["DOCUMENT_ROOT"]."/includes/author.php"); ?>
                     </div>
-                </main> 
-                <?php include($_SERVER['DOCUMENT_ROOT'].'/includes/sidepanels.php');?>
-            </div>
-        </div>
-        <?php include($_SERVER['DOCUMENT_ROOT'].'/includes/footer.php');?>
-        <script src="guide.js"></script>
-    </body>
-</html>
+                    <script src="guide.js"></script>
+<?php include $_SERVER['DOCUMENT_ROOT'] . '/includes/footer.php'; ?>

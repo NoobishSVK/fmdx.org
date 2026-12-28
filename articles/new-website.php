@@ -1,30 +1,16 @@
 <?php
-// Old direct links (/articles/x.php) redirect to the article page
-if (realpath($_SERVER['SCRIPT_FILENAME']) === __FILE__) { header('Location: /article.php?article=' . basename(__FILE__, '.php'), true, 301); exit; }
+require_once __DIR__ . '/../includes/article-base.php';
 
-$article = new class {
+$article = new class extends Article {
     public $title = 'New website launched!';
     public $author = 'Noobish';
     public $date = '2nd June 2024';
     public $emoji = '🥳';
     public $description = 'Today is a great day! We have launched our new website. It might still undergo a lot of changes, however you won’t lose any access to the content that is already available. We’re keeping everything open!';
-    public $cover = 'https://i.imgur.com/zaz9auA.jpeg';
+    public $cover = '/img/articles/new-website.webp';
 
-    public function render() {
+    public function body() {
         ?>
-        <article class="panel panel-big text-center">
-            <div class="panel-title flex-container" style="background-image: url('<?= htmlspecialchars($this->cover) ?>');">
-                <div style="width: 100%;">
-                    <h2><?= htmlspecialchars($this->title) ?></h2>
-                    <p class="text-small-12 m-0">by <?= htmlspecialchars($this->author) ?><br>
-                    <?= htmlspecialchars($this->date) ?></p>
-                </div>
-                <div style="width: 100px;font-size:60px;" class="hide-phone">
-                <?= $this->emoji ?>
-                </div>
-            </div>
-
-            <div class="article-content">
                         <p class="text-left">Today is a great day! We have launched our new website. It might still undergo a lot of changes, however you won’t lose any access to the content that is already available. We’re keeping everything open!</p>
                         <p>You can currently find comprehensive information about our projects and team members, we recommend you to explore everything!</p>
 
@@ -38,11 +24,6 @@ $article = new class {
                         <p class="text-left">In the following days & weeks, we will make sure to slowly populate & unlock all the grayed out content & fix design/content bugs that might have occured during development. Please, let us know via Discord if you find any issues!</p>
                         <br>
                         <p class="text-left">This is a big milestone for OpenRadio / FMDX.org, we're glad you're a part of it!</p>
-                        <br>
-                        <hr>
-                        <?php $author = 'Marek Farkaš (Noobish)'; $donate = 'noobish'; include($_SERVER["DOCUMENT_ROOT"]."/includes/author.php"); ?>
-                        </div>
-        </article>
         <?php
     }
 };

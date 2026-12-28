@@ -1,21 +1,8 @@
 <?php
+$pageTitle = 'Support us';
 include_once $_SERVER['DOCUMENT_ROOT'] . '/includes/tools/bmac.php';
+include 'includes/header.php';
 ?>
-<!DOCTYPE html>
-<html lang="en">
-<?php
-    $pageTitle = 'Support us';
-    include 'includes/header.php';
-    ?>
-    <body>
-        <?php include 'includes/navigation.php';?>
-        <div id="wrapper">
-            <div class="flex-container flex-center">
-                <div class="tx-icon"></div>
-                <h1 class="m-0"><span class="color-main text-bold">FMDX.org</span> </h1>
-            </div>
-            <div class="flex-container">
-                <main>
                     <div class="panel panel-big text-center" style="padding: 30px 50px;">
                         <h2>Support us!</h2>
 
@@ -68,10 +55,4 @@ include_once $_SERVER['DOCUMENT_ROOT'] . '/includes/tools/bmac.php';
                         <hr>
                         <p>Thank you for supporting open-source projects!</p>
                     </div>
-                </main> 
-                <?php include 'includes/sidepanels.php';?>
-            </div>
-        </div>
-        <?php include 'includes/footer.php';?>
-    </body>
-</html>
+<?php include 'includes/footer.php'; ?>

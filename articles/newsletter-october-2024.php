@@ -1,8 +1,7 @@
 <?php
-// Old direct links (/articles/x.php) redirect to the article page
-if (realpath($_SERVER['SCRIPT_FILENAME']) === __FILE__) { header('Location: /article.php?article=' . basename(__FILE__, '.php'), true, 301); exit; }
+require_once __DIR__ . '/../includes/article-base.php';
 
-$article = new class {
+$article = new class extends Article {
     public $title = 'Newsletter - October 2024';
     public $author = 'Noobish';
     public $date = '28th October 2024';
@@ -10,21 +9,8 @@ $article = new class {
     public $description = 'Time flies! It’s already October, and we have some exciting news to share. This month, we’ll be talking about new milestones, anniversaries, and our plans for the future.';
     public $cover = 'https://i.imgur.com/BtyI7eE.jpeg';
 
-    public function render() {
+    public function body() {
         ?>
-        <article class="panel panel-big text-center">
-            <div class="panel-title flex-container" style="background-image: url('<?= htmlspecialchars($this->cover) ?>');">
-                <div style="width: 100%;">
-                    <h2><?= htmlspecialchars($this->title) ?></h2>
-                    <p class="text-small-12 m-0">by <?= htmlspecialchars($this->author) ?><br>
-                    <?= htmlspecialchars($this->date) ?></p>
-                </div>
-                <div style="width: 100px;font-size:60px;" class="hide-phone">
-                <?= $this->emoji ?>
-                </div>
-            </div>
-
-            <div class="article-content">
                         <p class="text-left">Time flies! It’s already October, and we have some exciting news to share. This month, we’ll be talking about new milestones, anniversaries, and our plans for the future.</p>
 
                         <h3 class="color-main">FM-DX Webserver milestone!</h3>
@@ -58,11 +44,6 @@ $article = new class {
                         <br>
                         <img src="/img/logo.png" width="100" alt="OpenRadio Logo">
                         <p>If you have any feedback (positive or negative), please let us know through our Discord server or via e-mail to founders! And as per usual, see you next month.</p>
-                        <br>
-                        <hr>
-                        <?php $author = 'Marek Farkaš (Noobish)'; $donate = 'noobish'; include($_SERVER["DOCUMENT_ROOT"]."/includes/author.php"); ?>
-                        </div>
-        </article>
         <?php
     }
 };

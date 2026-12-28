@@ -1,8 +1,7 @@
 <?php
-// Old direct links (/articles/x.php) redirect to the article page
-if (realpath($_SERVER['SCRIPT_FILENAME']) === __FILE__) { header('Location: /article.php?article=' . basename(__FILE__, '.php'), true, 301); exit; }
+require_once __DIR__ . '/../includes/article-base.php';
 
-$article = new class {
+$article = new class extends Article {
     public $title = 'Merry Christmas from FMDX.org!';
     public $author = 'Noobish';
     public $date = '24th December 2024';
@@ -10,21 +9,8 @@ $article = new class {
     public $description = '\'Tis the season of giving, and we’ve got a special treat just for you! To celebrate Christmas, we’re thrilled to announce an exciting giveaway.';
     public $cover = 'https://i.imgur.com/l2XY8Qz.png';
 
-    public function render() {
+    public function body() {
         ?>
-        <article class="panel panel-big text-center">
-            <div class="panel-title flex-container" style="background-image: url('<?= htmlspecialchars($this->cover) ?>');">
-                <div style="width: 100%;">
-                    <h2><?= htmlspecialchars($this->title) ?></h2>
-                    <p class="text-small-12 m-0">by <?= htmlspecialchars($this->author) ?><br>
-                    <?= htmlspecialchars($this->date) ?></p>
-                </div>
-                <div style="width: 100px;font-size:60px;" class="hide-phone">
-                <?= $this->emoji ?>
-                </div>
-            </div>
-
-            <div class="article-content">
                         <img src="https://i.imgur.com/L33fzqW.png" alt="Happy holidays! Let's make it special this year." style="width: 100%">
                         <p class="text-left">'Tis the season of giving, and we’ve got a special treat just for you! To celebrate Christmas, we’re thrilled to announce an exciting giveaway.</p>
                         
@@ -55,11 +41,6 @@ $article = new class {
                         <br>
                         <img src="/img/logo.png" width="100" alt="OpenRadio Logo">
                         <p>If you have any feedback (positive or negative), please let us know through our Discord server or via e-mail to founders! And as per usual, see you next month.</p>
-                        <br>
-                        <hr>
-                        <?php $author = 'Marek Farkaš (Noobish)'; $donate = 'noobish'; include($_SERVER["DOCUMENT_ROOT"]."/includes/author.php"); ?>
-                        </div>
-        </article>
         <?php
     }
 };

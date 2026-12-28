@@ -1,18 +1,7 @@
-<!DOCTYPE html>
-<html lang="en">
-    <?php
-    $pageTitle = 'Founders';
-    include 'includes/header.php';
-    ?>
-    <body>
-        <?php include 'includes/navigation.php';?>
-        <div id="wrapper">
-            <div class="flex-container flex-center">
-                <div class="tx-icon"></div>
-                <h1 class="m-0"><span class="color-main text-bold">FMDX.org</span> </h1>
-            </div>
-            <div class="flex-container">
-                <main>
+<?php
+$pageTitle = 'Founders';
+include 'includes/header.php';
+?>
                     <div class="panel panel-big text-center" style="padding: 30px 50px;">
                         <h2>Founders</h2>
                         
@@ -79,10 +68,4 @@
                         </div>
 
                     </div>
-                </main> 
-                <?php include 'includes/sidepanels.php';?>
-            </div>
-        </div>
-        <?php include 'includes/footer.php';?>
-    </body>
-</html>
+<?php include 'includes/footer.php'; ?>
