@@ -6,6 +6,8 @@ $data = json_decode($response ?: '', true);
 $array_length = isset($data['dataset']) ? count($data['dataset']) : '?';
 
 include_once $_SERVER['DOCUMENT_ROOT'] . '/includes/tools/bmac.php';
+include_once $_SERVER['DOCUMENT_ROOT'] . '/includes/tools/get_muf.php';
+$muf = get_muf();
 ?>
 
 <aside>
@@ -32,18 +34,22 @@ include_once $_SERVER['DOCUMENT_ROOT'] . '/includes/tools/bmac.php';
         <h2>Sporadic E Status</h2>
         <table>
             <tbody>
+                <?php foreach (['EU' => 'europe', 'NA' => 'north_america', 'AU' => 'australia'] as $label => $region): ?>
                 <tr>
-                    <td class="text-bold" style="padding-right: 10px;">EU</td>
-                    <td id="muf-eu" style="padding-top: 4px;"></td>
+                    <td class="text-bold" style="padding-right: 10px;"><?php echo $label; ?></td>
+                    <td style="padding-top: 4px;">
+                        <?php if (isset($muf[$region])): $active = $muf[$region]['max_frequency'] !== 'No data'; ?>
+                        <p class="m-0">
+                            <span class="m-right-15 color-<?php echo $active ? 'main' : 'red'; ?>"><i class="fa-solid fa-<?php echo $active ? 'check' : 'xmark'; ?>"></i></span>
+                            <?php if ($active): ?>
+                            <span class="color-main">up to <?php echo $muf[$region]['max_frequency']; ?> MHz</span>
+                            <span class="text-small color-gray"><?php echo $muf[$region]['last_log']; ?></span>
+                            <?php endif; ?>
+                        </p>
+                        <?php endif; ?>
+                    </td>
                 </tr>
-                <tr>
-                    <td class="text-bold" style="padding-right: 10px;">NA</td>
-                    <td id="muf-na" style="padding-top: 4px;"></td>
-                </tr>
-                <tr>
-                    <td class="text-bold" style="padding-right: 10px;">AU</td>
-                    <td id="muf-au" style="padding-top: 4px;"></td>
-                </tr>
+                <?php endforeach; ?>
             </tbody>
         </table>
         <p style="font-size: 14px" class="text-center"><a href="https://fmlist.org" target="_blank"><span class="color-main">[ </span>Data from FMLIST.org<span class="color-main"> ]</span></a></p>
@@ -84,6 +90,4 @@ include_once $_SERVER['DOCUMENT_ROOT'] . '/includes/tools/bmac.php';
             <a href="https://discord.gg/SFnY2EgM3v" target="_blank"><img src="https://i.imgur.com/xWbHxVg.png" width="14" height="14" alt="RF Rendezvous Logo"> RF Rendezvous <span class="color-gray text-small">Discord</span></a>
         </p>
     </div>
-    
-    <script src="/js/tools/get_muf.js"></script>
 </aside>
