@@ -1,2 +1,4 @@
 config.php
 data/bmac_payments.jsonl
+projects/guide/editor.php
+banned_as.json

@@ -5,32 +5,180 @@
     backdrop-filter: blur(5px);
 }
 
-.panel-25 {
-    width: 25%;
-}
-.panel-50 {
-    width: 50%;
+/* TEF guide: product rollouts */
+.guide {
+    padding: 30px 50px;
 }
 
-.panel-rollout {
+.guide .guide-tabs { /* also undoes the navbar look of every <nav> */
+    display: grid;
+    padding: 0;
+    background: none;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.guide-tabs a {
+    padding: 0;
+}
+
+.guide-tabs a:not([aria-current]) {
+    background-color: var(--color-main-dark);
+    color: var(--color-main);
+}
+
+.guide td, .guide th {
+    padding: 3px 10px;
+}
+
+.guide .btn-small {
+    display: inline-flex;
+}
+
+.guide details {
     background-color: var(--color-1);
     border-radius: 15px;
     margin: 10px 0;
 }
 
-.panel-rollout > .item {
+.guide summary {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    padding: 14px 20px 14px 10px;
     cursor: pointer;
     background-color: var(--color-main-dark);
     border-radius: 15px;
     transition: 0.3s ease filter;
 }
 
-.panel-rollout .item:hover {
+.guide summary:hover {
     filter: brightness(1.2);
 }
 
-.panel-rollout > .panel-description {
-    padding: 10px;
+.guide summary img {
+    width: 64px;
+    height: 64px;
+    border-radius: 15px;
+    object-fit: cover;
+}
+
+/* Title + two description lines are exactly as tall as the photo, so the title never moves */
+.guide-name {
+    flex: 1;
+    align-self: flex-start;
+    text-align: left;
+    font-size: 14px;
+    line-height: 19px;
+}
+
+.guide-name h3, .guide-price {
+    font-size: 20px;
+    line-height: 26px;
+}
+
+.guide-stars {
+    width: 110px;
+    font-size: 14px;
+    color: #ffc83d;
+}
+
+.guide-pros {
+    color: var(--color-green);
+}
+
+.guide-cons {
+    color: var(--color-red);
+}
+
+/* Out-of-stock products stay hidden until the checkbox is ticked */
+.guide:not(:has(#show-sold-out:checked)) .sold-out {
+    display: none;
+}
+
+.guide .sold-out summary {
+    background-color: #333;
+}
+
+.guide .sold-out summary h3 {
+    color: #999;
+}
+
+.guide .sold-out .btn-small {
+    background-color: #999;
+}
+
+.guide-body {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 20px;
+    padding: 20px;
+    font-size: 15px;
+}
+
+.guide-body img {
+    width: 100%;
+    border-radius: 15px;
+}
+
+.guide-specs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 20px;
+    margin: 12px 0;
+    padding: 10px 0;
+    border: solid var(--color-main-dark);
+    border-width: 1px 0;
+}
+
+.guide-lists {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 20px;
+    margin-top: 12px;
+}
+
+.guide-lists ul {
+    list-style: none;
+    margin: 0;
+    padding-left: 24px;
+}
+
+.guide-lists .fa-li {
+    line-height: inherit;
+    left: -24px;
+    width: 18px;
+}
+
+.guide-lists li {
+    position: relative;
+}
+
+@media only screen and (max-width: 920px) {
+    .guide {
+        padding: 15px;
+    }
+    .guide .guide-tabs {
+        grid-template-columns: 1fr 1fr;
+    }
+    .guide-tabs i {
+        display: none;
+    }
+    .guide summary {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .guide-name {
+        align-self: auto;
+        text-align: center;
+    }
+    .guide-body, .guide-lists {
+        grid-template-columns: 1fr;
+    }
+    .guide-body img {
+        width: 160px;
+        margin: auto;
+    }
 }
 
 .panel.hover-brighten:hover {
