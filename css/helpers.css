@@ -48,12 +48,6 @@
     font-weight: 700;
 }
 
-.heading-slim {
-    font-weight: 400 !important;
-    font-size: 24px !important;
-    text-transform: none !important;
-}
-
 .color-main {
     color: var(--color-main);
 }
@@ -112,15 +106,6 @@
     }
     .hide-phone {
         display: none;
-    }
-    .flex-phone {
-        display: flex;
-    }
-    .flex-phone-column {
-        flex-direction: column;
-    }
-    .flex-phone-column > div {
-        width: 100% !important;
     }
     .text-center-phone {
         text-align: center;

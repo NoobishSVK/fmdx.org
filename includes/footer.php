@@ -27,7 +27,7 @@
                 <div class="footer-menu">
                     <h4>Community</h4>
                     <ul>
-                        <?= menu_links($menu['Community']) ?>
+                        <?= menu_links($community) ?>
                     </ul>
 
                     <h4>Miscellaneous</h4>

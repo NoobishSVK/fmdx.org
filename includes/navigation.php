@@ -18,10 +18,6 @@ $menu = [
             'xdrd' => '/projects/xdrd.php',
         ],
     ],
-    'Community' => [
-        'Discord <i class="fa-brands fa-discord m-left-10 text-small"></i>' => 'https://discord.gg/ZAVNdS74mC',
-        'Facebook <i class="fa-brands fa-facebook m-left-10 text-small"></i>' => 'https://www.facebook.com/fmdx.org',
-    ],
     'Guide' => [
         'Summary' => '/projects/guide/',
         'TEF Receivers' => '/projects/guide/receivers.php',
@@ -32,6 +28,12 @@ $menu = [
         'Transmitter Map' => 'https://maps.fmdx.org',
         'Blog' => 'https://pl.fmdx.org',
     ],
+];
+
+// Shown in the side panel and the footer, not in the menus
+$community = [
+    'Discord' => 'https://discord.gg/ZAVNdS74mC',
+    'Facebook' => 'https://www.facebook.com/fmdx.org',
 ];
 
 function menu_links(array $links): string {

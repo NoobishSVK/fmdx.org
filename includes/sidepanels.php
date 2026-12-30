@@ -1,7 +1,7 @@
 <?php
 include_once $_SERVER['DOCUMENT_ROOT'] . '/includes/tools/bmac.php';
 include_once $_SERVER['DOCUMENT_ROOT'] . '/includes/tools/get_muf.php';
-include_once $_SERVER['DOCUMENT_ROOT'] . '/includes/tools/get_webserver_count.php';
+include_once $_SERVER['DOCUMENT_ROOT'] . '/includes/tools/get_counts.php';
 $muf = get_muf();
 ?>
 
@@ -13,16 +13,18 @@ $muf = get_muf();
     </div>
 
     <div class="panel panel-small">
-        <h2>Useful links</h2>
-        <p class="m-5">
-            <a href="https://maps.fmdx.org" target="_blank">FM-DX Transmitter Map <span class="color-gray text-small">maps.fmdx.org</span></a>
-        </p>
-        <p class="m-5">
-            <a href="https://www.dxinfocentre.com/tropo.html" target="_blank">Tropo Map [Hepburn] <span class="color-gray text-small">dxinfocentre.com</span></a>
-        </p>
-        <p class="m-5">        
-            <a href="https://tropo.f5len.org/forecasts-for-europe/" target="_blank">Tropo Map [F5LEN] <span class="color-gray text-small">f5len.org</span></a>
-        </p>
+        <h2>Community</h2>
+        <div class="community">
+            <?php foreach (['Discord' => [get_discord_members(), 'members'], 'Facebook' => [get_facebook_followers(), 'followers']] as $name => [$count, $unit]): ?>
+            <a href="<?= $community[$name] ?>" target="_blank">
+                <i class="fa-brands fa-<?= strtolower($name) ?> text-medium color-main"></i>
+                <?php if ($count !== '?'): ?>
+                <span class="text-medium text-bold"><?= htmlspecialchars($count) ?></span>
+                <?php endif; ?>
+                <span class="color-gray"><?= $name ?><?= $count !== '?' ? " $unit" : '' ?></span>
+            </a>
+            <?php endforeach; ?>
+        </div>
     </div>
 
     <div class="panel panel-small">
@@ -68,12 +70,9 @@ $muf = get_muf();
     </div>
 
     <div class="panel panel-small">
-        <h2>FMDX Partners</h2>
+        <h2>Partner communities</h2>
         <p class="m-5">
             <a href="https://fmlist.org" target="_blank"><img src="http://fmlist.org/favicon.ico" width="14" height="14" alt="FMLIST Logo"> FMLIST <span class="color-gray text-small">fmlist.org</span></a>
-        </p>
-        <p class="m-5">
-            <a href="https://radioorlicko.cz" target="_blank">🇨🇿 Radio Orlicko <span class="color-gray text-small">radioorlicko.cz</span></a>
         </p>
         <p class="m-5">
             <a href="https://dx.cz" target="_blank">🇨🇿 Czechoslovak DX Club <span class="color-gray text-small">dx.cz</span></a>
@@ -83,6 +82,19 @@ $muf = get_muf();
         </p>
         <p class="m-5">
             <a href="https://discord.gg/SFnY2EgM3v" target="_blank"><img src="https://i.imgur.com/xWbHxVg.png" width="14" height="14" alt="RF Rendezvous Logo"> RF Rendezvous <span class="color-gray text-small">Discord</span></a>
+        </p>
+    </div>
+
+    <div class="panel panel-small">
+        <h2>Useful links</h2>
+        <p class="m-5">
+            <a href="https://maps.fmdx.org" target="_blank">FM-DX Transmitter Map <span class="color-gray text-small">maps.fmdx.org</span></a>
+        </p>
+        <p class="m-5">
+            <a href="https://www.dxinfocentre.com/tropo.html" target="_blank">Tropo Map [Hepburn] <span class="color-gray text-small">dxinfocentre.com</span></a>
+        </p>
+        <p class="m-5">        
+            <a href="https://tropo.f5len.org/forecasts-for-europe/" target="_blank">Tropo Map [F5LEN] <span class="color-gray text-small">f5len.org</span></a>
         </p>
     </div>
 </aside>
