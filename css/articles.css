@@ -18,23 +18,36 @@ article h2 {
     color: white;
 }
 
-/* Easier-to-read body text; opt in per article */
-.article-prose p {
+/* Text is left-aligned, headings and images are centered. :where() lets .text-center override it */
+:where(.article-body > p, .article-body > ul) {
+    text-align: left;
+}
+
+.article-body h3 {
+    color: var(--color-main);
+}
+
+.article-content li {
+    font-size: 17px;
+    line-height: 1.65;
+}
+
+.article-content p {
     font-size: 17px;
     line-height: 1.65;
     margin: 0 0 1em;
 }
 
-.article-prose h3 {
+.article-content h3 {
     margin: 2em 0 0.5em;
 }
 
-.article-prose h4 {
+.article-content h4 {
     font-size: 19px;
     margin: 1.5em 0 0.4em;
 }
 
-.article-prose .text-small {
+.article-content .text-small {
     font-size: 13px;
     line-height: 1.4;
     opacity: 0.8;
@@ -59,4 +72,12 @@ article h2 {
         height: 300px;
         object-fit: cover;
     }
+}
+
+/* A single image is shown whole */
+.article-gallery > div:only-child img {
+    width: auto;
+    max-width: 100%;
+    height: auto;
+    max-height: 500px;
 }

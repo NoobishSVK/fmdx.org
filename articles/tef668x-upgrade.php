@@ -8,7 +8,6 @@ $article = new class extends Article {
     public $emoji = '🎁';
     public $description = "Christmas is almost here, and so is the last article of the year. This quarter was mostly about things you don't see at first glance, with one big exception. That one gets its own wrapping paper further below, so grab a hot drink and let's get to it. ";
     public $cover = 'https://i.postimg.cc/GpLX1p8P/tefff.jpg';
-    public $prose = true;
 
     // Shown on the first and last slide, for all chip changes together
     public $credits = '<strong>Mateuszz</strong>, <strong>techkrzysiek</strong> (creator of MagicDAB) and <strong>PE5PVB</strong> (Sjef Verhoeven)';
@@ -83,25 +82,25 @@ $article = new class extends Article {
 
     public function body() {
         ?>
-                <p class="text-left"><?= htmlspecialchars($this->description) ?></p>
+                <p><?= htmlspecialchars($this->description) ?></p>
 
-                <h3 class="color-main">Christmas giveaways on Discord</h3>
-                <p class="text-left">Heads up! We are celebrating our <strong>4th birthday</strong> with <strong>two giveaways</strong> on our Discord server. This time we have partnered up with <strong>Attaky</strong>, who are providing a custom TEF receiver for each of them.</p>
+                <h3>Christmas giveaways on Discord</h3>
+                <p>Heads up! We are celebrating our <strong>4th birthday</strong> with <strong>two giveaways</strong> on our Discord server. This time we have partnered up with <strong>Attaky</strong>, who are providing a custom TEF receiver for each of them.</p>
 
                 <a href="https://attaky.com" target="_blank"><img src="https://attaky.com/images/logo-horizontal-v1.png" width="260" style="max-width: 80%;" alt="Attaky"></a>
 
-                <ul class="text-left">
+                <ul>
                     <li><strong>Gift a TEF</strong> - tag a community member you'd like to win a custom TEF and tell us why. Enter in <strong>#gift-a-tef-2026</strong>.</li>
                     <li><strong>Create your TEF</strong> - pick your preferred Attaky receiver type and color combo, and share it with us. Enter in <strong>#create-your-tef-2026</strong>.</li>
                 </ul>
-                <p class="text-left">One entry per user per giveaway. We will also be giving away supporter tags and some Discord perks, and the results will be announced between Christmas and New Year's.</p>
-                <p><a href="https://discord.gg/ZAVNdS74mC" target="_blank" class="color-main">Join the giveaways on our Discord 👈</a></p>
+                <p>One entry per user per giveaway. We will also be giving away supporter tags and some Discord perks, and the results will be announced between Christmas and New Year's.</p>
+                <p class="text-center"><a href="https://discord.gg/ZAVNdS74mC" target="_blank" class="color-main">Join the giveaways on our Discord 👈</a></p>
 
-                <h3 class="color-main">TEF668x firmware v3.0.0</h3>
-                <p class="text-left"><strong>PE5PVB's TEF668x firmware</strong> is moving to <strong>version 3.0.0</strong>, and it's a big one. It brings new features, a long list of bug fixes and much lower memory use with Wi-Fi on.</p>
+                <h3>TEF668x firmware v3.0.0</h3>
+                <p><strong>PE5PVB's TEF668x firmware</strong> is moving to <strong>version 3.0.0</strong>, and it's a big one. It brings new features, a long list of bug fixes and much lower memory use with Wi-Fi on.</p>
 
-                <h4 class="color-main">What's new around the radio</h4>
-                <ul class="text-left">
+                <h4>What's new around the radio</h4>
+                <ul>
                     <li><strong>EiBi shortwave schedule</strong> - shows which station is on the air on the tuned LW, MW or SW frequency.</li>
                     <li><strong>Touch screen</strong> - direct frequency entry and a new bandwidth selector with a preview.</li>
                     <li><strong>Theme editor</strong> - three themes of your own, plus the new Aurora, Ember and Glacier themes.</li>
@@ -112,43 +111,43 @@ $article = new class extends Article {
                     <li><strong>Games</strong> - yes, really. Snake, TEFris and a few more are waiting in the main menu.</li>
                 </ul>
 
-                <h4 class="color-main">Before you update</h4>
-                <p class="text-left">Use the <strong>complete flash package</strong> (bootloader, partitions and firmware), not only the firmware file, because the memory layout of the radio has changed.
+                <h4>Before you update</h4>
+                <p>Use the <strong>complete flash package</strong> (bootloader, partitions and firmware), not only the firmware file, because the memory layout of the radio has changed.
                     The logbook, stored RDS logos and the EiBi schedule will start empty after the update, so <strong>back up your logbook first</strong> if you want to keep it.</p>
-                <p>Releases are published on <a href="https://github.com/PE5PVB/TEF6686_ESP32/releases/" target="_blank" class="color-main">GitHub</a>.</p>
+                <p class="text-center">Releases are published on <a href="https://github.com/PE5PVB/TEF6686_ESP32/releases/" target="_blank" class="color-main">GitHub</a>.</p>
 
-                <h4 class="color-main">And the best part?</h4>
-                <p class="text-left">We left out what the update does with the TEF668x chip itself. No spoilers here, you have to unwrap that yourself.</p>
+                <h4>And the best part?</h4>
+                <p>We left out what the update does with the TEF668x chip itself. No spoilers here, you have to unwrap that yourself.</p>
 
                 <button type="button" id="tef-open" class="btn-small m-auto">
                     <i class="fa-solid fa-gift"></i> Unwrap the surprise
                 </button>
 
-                <h3 class="color-main">Project updates</h3>
+                <h3>Project updates</h3>
 
-                <h4 class="color-main">FM-DX Server list (servers.fmdx.org)</h4>
-                <p class="text-left">After the bigger redesign of the side panel last time, we have made some small design changes on <a href="https://servers.fmdx.org" target="_blank" class="color-main">servers.fmdx.org</a>. Nothing you'd have to get used to again, just a bit more polish.</p>
+                <h4>FM-DX Server list (servers.fmdx.org)</h4>
+                <p>After the bigger redesign of the side panel last time, we have made some small design changes on <a href="https://servers.fmdx.org" target="_blank" class="color-main">servers.fmdx.org</a>. Nothing you'd have to get used to again, just a bit more polish.</p>
 
-                <h4 class="color-main">MagicDAB</h4>
-                <p class="text-left">FM is not the only thing our community works on. <strong>MagicDAB</strong> is a separate project by our community member <strong>techkrzysiek</strong> - an open source DAB/DAB+ receiver with a web interface.
+                <h4>MagicDAB</h4>
+                <p>FM is not the only thing our community works on. <strong>MagicDAB</strong> is a separate project by our community member <strong>techkrzysiek</strong> - an open source DAB/DAB+ receiver with a web interface.
                     One receiver serves many listeners, and everyone can pick their own station right in the browser.</p>
-                <p class="text-left">It's made with DXing in mind, with band and DX scans, a spectrum view and a map of the transmitters you receive. It runs on Windows, Linux, macOS, Android and Docker, and works with an RTL-SDR, among other receivers.</p>
+                <p>It's made with DXing in mind, with band and DX scans, a spectrum view and a map of the transmitters you receive. It runs on Windows, Linux, macOS, Android and Docker, and works with an RTL-SDR, among other receivers.</p>
 
                 <a href="https://magicdab.org/" target="_blank"><img src="/img/articles/tef668x/magicdab.jpg" width="80%" alt="MagicDAB website with the receiver interface shown on a phone"></a>
-                <p class="text-small">MagicDAB - your DAB+ radio, in every browser.</p>
+                <p class="text-small text-center">MagicDAB - your DAB+ radio, in every browser.</p>
 
-                <p>Try it out here: <a href="https://magicdab.org/" class="color-main" target="_blank">magicdab.org</a></p>
+                <p class="text-center">Try it out here: <a href="https://magicdab.org/" class="color-main" target="_blank">magicdab.org</a></p>
 
-                <h4 class="color-main">A security-heavy quarter</h4>
-                <p class="text-left">A big part of this quarter went into <strong>security</strong>. It's not the most exciting thing to show off, but many people rely on the services we provide, and we want to keep them safe and reliable.</p>
+                <h4>A security-heavy quarter</h4>
+                <p>A big part of this quarter went into <strong>security</strong>. It's not the most exciting thing to show off, but many people rely on the services we provide, and we want to keep them safe and reliable.</p>
 
-                <h3 class="color-main">What's coming in the future?</h3>
-                <p class="text-left">We are not done with security, and we will continue working on it in the future. As for the surprise above, it won't stay on portable receivers only, but more on that once you unwrap it.</p>
+                <h3>What's coming in the future?</h3>
+                <p>We are not done with security, and we will continue working on it in the future. As for the surprise above, it won't stay on portable receivers only, but more on that once you unwrap it.</p>
 
-                <p>Thank you for being with us this year. We wish you a Merry Christmas and a lot of great DX in the new year!</p>
+                <p class="text-center">Thank you for being with us this year. We wish you a Merry Christmas and a lot of great DX in the new year!</p>
                 <br>
                 <img src="/img/logo.png" width="100" alt="FMDX.org Logo">
-                <p>If you have any feedback (positive or negative), please let us know through our Discord server or via e-mail to founders!</p>
+                <p class="text-center">If you have any feedback (positive or negative), please let us know through our Discord server or via e-mail to founders!</p>
         <?php
     }
 

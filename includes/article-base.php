@@ -8,9 +8,22 @@ if (basename(dirname(realpath($_SERVER['SCRIPT_FILENAME']))) === 'articles') {
 // Every file in /articles sets $article to a class extending this one
 abstract class Article {
     public $title, $author, $date, $emoji, $description, $cover;
-    public $prose = false; // true = easier-to-read body text (.article-prose)
 
     abstract public function body();
+
+    // Captioned images side by side, click opens full size. $images = ['url' => 'caption HTML', ...]
+    protected function gallery(array $images) {
+        ?>
+        <div class="flex-container article-gallery">
+            <?php foreach ($images as $src => $caption): $src = htmlspecialchars($src); ?>
+                <div>
+                    <a href="<?= $src ?>" target="_blank"><img src="<?= $src ?>" alt="<?= htmlspecialchars(strip_tags($caption), ENT_QUOTES, 'UTF-8', false) ?>"></a>
+                    <p class="text-small"><?= $caption ?></p>
+                </div>
+            <?php endforeach; ?>
+        </div>
+        <?php
+    }
 
     private function banner() {
         ?>
@@ -32,8 +45,10 @@ abstract class Article {
         ?>
         <article class="panel panel-big text-center">
             <?php $this->banner(); ?>
-            <div class="article-content<?= $this->prose ? ' article-prose' : '' ?>">
-                <?php $this->body(); ?>
+            <div class="article-content">
+                <div class="article-body">
+                    <?php $this->body(); ?>
+                </div>
                 <br>
                 <hr>
                 <?php $author = 'Marek Farkaš (Noobish)'; $donate = 'noobish'; include __DIR__ . '/author.php'; ?>

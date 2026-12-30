@@ -11,52 +11,51 @@ $article = new class extends Article {
 
     public function body() {
         ?>
-                        <p class="text-left">With the start of the Sporadic E season in Europe, it's time to take a look at the news we've brought you over the last two months.</p>
+                        <p>With the start of the Sporadic E season in Europe, it's time to take a look at the news we've brought you over the last two months.</p>
 
-                        <h3 class="color-main">Achievements</h3>
-                        <p class="text-left">We've reached several amazing milestones - one of the biggest being <strong>2000 members</strong> on our Discord server! That’s far more than we ever expected. We started as a small community sharing firmware updates, and now we’re here- and you’re a part of it, which is amazing!<br>
+                        <h3>Achievements</h3>
+                        <p>We've reached several amazing milestones - one of the biggest being <strong>2000 members</strong> on our Discord server! That’s far more than we ever expected. We started as a small community sharing firmware updates, and now we’re here- and you’re a part of it, which is amazing!<br>
                         To celebrate, we will launch a giveaway in July with interesting prices!<br>
                         In addition to that, we’ve surpassed <strong>300 public webservers</strong>, and our community plugin maintainers have added over <strong>6,000 logos from 72 countries</strong> to the Logos Plugin. We’re very thankful for every single contributor.</p>
                         
-                        <p class="text-left">When it comes to FMLIST, we broke the record barrier. The previous record stood at approximately <strong>14600 logs in a single day</strong>, the latest record is over <strong>23000 logs</strong>, which is a huge upgrade, with a considerable amoutn of logs coming from the FM-DX Webserver interface directly. Big congratulations to FMLIST!</p>
+                        <p>When it comes to FMLIST, we broke the record barrier. The previous record stood at approximately <strong>14600 logs in a single day</strong>, the latest record is over <strong>23000 logs</strong>, which is a huge upgrade, with a considerable amoutn of logs coming from the FM-DX Webserver interface directly. Big congratulations to FMLIST!</p>
 
-                        <h3 class="color-main">Headless TEF Lite</h3>
-                        <p class="text-left">We’ve released a new version of the Headless TEF - designed for regular users, with a lower price tag and greater portability.
+                        <h3>Headless TEF Lite</h3>
+                        <p>We’ve released a new version of the Headless TEF - designed for regular users, with a lower price tag and greater portability.
                         You can read more about it here: <a href="https://fmdx.org/articles/headless-tef-lite-release.php" class="color-main" target="_blank">👉 Headless TEF Lite</a></p>
 
-                        <h3 class="color-main">HAM RADIO Friedrichshafen</h3>
-                        <p class="text-left">
+                        <h3>HAM RADIO Friedrichshafen</h3>
+                        <p>
                         Sjef from our founders team visited the <strong>HAM RADIO event in Friedrichshafen, Germany</strong>. In cooperation with <strong>FMLIST.org</strong>, we had a shared stand to showcase our projects.
                         Special thanks to Günter Lorenz, Oliver Schmidt, and Highpoint for the amazing job they did in attracting interest in the open-source work we’re doing.
                         </p>
 
-                        <img src="https://i.imgur.com/r0KK09P.jpeg" width="80%">
-                        <p class="text-small">Oliver Schmidt & Günter Lorenz proudly helped us with everything related to the booth, including a banner, flyers and hardware.</p>
+                        <?php $this->gallery([
+                            'https://i.imgur.com/r0KK09P.jpeg' => 'Oliver Schmidt & Günter Lorenz proudly helped us with everything related to the booth, including a banner, flyers and hardware.',
+                            'https://i.imgur.com/7GNU0xI.jpeg' => 'Our plugin creator Highpoint, who was also helping at the booth, met one of our founders - Sjef.',
+                        ]); ?>
 
-                        <img src="https://i.imgur.com/7GNU0xI.jpeg" width="80%">
-                        <p class="text-small">Our plugin creator Highpoint, who was also helping at the booth, met one of our founders - Sjef.</p>
-
-                        <h3 class="color-main">FM DX Webserver</h3>
-                        <p class="text-left">In collaboration with <strong>Adam W, Konrad Kosmatka, and AmateurAudioDude</strong>, we’re working on an optimization pack for the FM-DX Webserver, which will be released in the coming days.</p>
-                        <p class="text-left">In addition, we’ve launched two new sponsored FM-DX Webservers thanks to the financial help from the community:<br>
+                        <h3>FM DX Webserver</h3>
+                        <p>In collaboration with <strong>Adam W, Konrad Kosmatka, and AmateurAudioDude</strong>, we’re working on an optimization pack for the FM-DX Webserver, which will be released in the coming days.</p>
+                        <p>In addition, we’ve launched two new sponsored FM-DX Webservers thanks to the financial help from the community:<br>
                         One near <strong>Náchod, Czechia</strong> Another near <strong>Galanta, Slovakia</strong>! You can find all of these servers on our server map at <a href="https://servers.fmdx.org" target="_blank" class="color-main">servers.fmdx.org</a> - these servers are labeled as "FMDX.org" servers.</p>
 
-                        <img src="https://i.imgur.com/CYC5E3c.jpeg" width="60%">
-                        <p class="text-small">New FMDX.org webserver in Kramolna, Czechia - 465m ASL, using two Supersonic 7 element yagis in Horizontal polarization.</p>
-                        <img src="https://i.imgur.com/MGjajbE.jpeg" width="80%">
-                        <p class="text-small">New FMDX.org webserver in Galanta, Slovakia - 120m ASL, with one Iskra FM-50F antenna, aiming south-east.</p>
+                        <?php $this->gallery([
+                            'https://i.imgur.com/CYC5E3c.jpeg' => 'New FMDX.org webserver in Kramolna, Czechia - 465m ASL, using two Supersonic 7 element yagis in Horizontal polarization.',
+                            'https://i.imgur.com/MGjajbE.jpeg' => 'New FMDX.org webserver in Galanta, Slovakia - 120m ASL, with one Iskra FM-50F antenna, aiming south-east.',
+                        ]); ?>
                         
-                        <h3 class="color-main">Discord Updates</h3>
-                        <p class="text-left">We’ve added a Discord tag that you can proudly display as a badge next to your nickname - visible across all of Discord. It's a great way to represent us and bring more people into this amazing hobby!<br>
+                        <h3>Discord Updates</h3>
+                        <p>We’ve added a Discord tag that you can proudly display as a badge next to your nickname - visible across all of Discord. It's a great way to represent us and bring more people into this amazing hobby!<br>
                         We’ve also replaced the server bot, helping us improve everyone’s experience with a new FAQ and enhanced moderation tools.</p>
 
-                        <h3 class="color-main">What's coming in the future?</h3>
-                        <p class="text-left">We are trying to follow the year 2025 timeline. However, if something new gets added, we will let you know in the next newsletter.<br>
-                        <p class="text-left">Check it out <a href="https://fmdx.org/articles/timeline-2025.php" target="_blank" class="color-main">here</a>!</p>
-                        <p class="text-left">Hope you enjoy all the updates!</p>
+                        <h3>What's coming in the future?</h3>
+                        <p>We are trying to follow the year 2025 timeline. However, if something new gets added, we will let you know in the next newsletter.<br>
+                        <p>Check it out <a href="https://fmdx.org/articles/timeline-2025.php" target="_blank" class="color-main">here</a>!</p>
+                        <p>Hope you enjoy all the updates!</p>
                         <br>
                         <img src="/img/logo.png" width="100" alt="OpenRadio Logo">
-                        <p>If you have any feedback (positive or negative), please let us know through our Discord server or via e-mail to founders! And as per usual, see you next month.</p>
+                        <p class="text-center">If you have any feedback (positive or negative), please let us know through our Discord server or via e-mail to founders! And as per usual, see you next month.</p>
         <?php
     }
 };

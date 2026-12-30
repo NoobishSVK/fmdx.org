@@ -11,19 +11,19 @@ $article = new class extends Article {
 
     public function body() {
         ?>
-                        <p class="text-left">Today is a great day! We have launched our new website. It might still undergo a lot of changes, however you won’t lose any access to the content that is already available. We’re keeping everything open!</p>
-                        <p>You can currently find comprehensive information about our projects and team members, we recommend you to explore everything!</p>
+                        <p>Today is a great day! We have launched our new website. It might still undergo a lot of changes, however you won’t lose any access to the content that is already available. We’re keeping everything open!</p>
+                        <p class="text-center">You can currently find comprehensive information about our projects and team members, we recommend you to explore everything!</p>
 
-                        <h3 class="color-main">BETA State</h3>
-                        <p class="text-left">Ah, the titles. Yes, that's what the website is basically in. The reason we did create a website in the first place is because we want all of our members to have easy & transparent access to all the information they may need.<br>
+                        <h3>BETA State</h3>
+                        <p>Ah, the titles. Yes, that's what the website is basically in. The reason we did create a website in the first place is because we want all of our members to have easy & transparent access to all the information they may need.<br>
                     In the current state, some information may be missing, therefore certain buttons on the website are greyed out. These features will come sooner or later, we promise.</p>
-                        <h3 class="color-main">What can we find here right now?</h3>
-                        <p class="text-left">We made sure for you to have easy access to our projects, so you can get some basic info and links to download new firmware updates. Other than that, we added neat info panels, that will take you to our webserver list & show you the current sporadic E status.</p>
+                        <h3>What can we find here right now?</h3>
+                        <p>We made sure for you to have easy access to our projects, so you can get some basic info and links to download new firmware updates. Other than that, we added neat info panels, that will take you to our webserver list & show you the current sporadic E status.</p>
                         
-                        <h3 class="color-main">What's next?</h3>
-                        <p class="text-left">In the following days & weeks, we will make sure to slowly populate & unlock all the grayed out content & fix design/content bugs that might have occured during development. Please, let us know via Discord if you find any issues!</p>
+                        <h3>What's next?</h3>
+                        <p>In the following days & weeks, we will make sure to slowly populate & unlock all the grayed out content & fix design/content bugs that might have occured during development. Please, let us know via Discord if you find any issues!</p>
                         <br>
-                        <p class="text-left">This is a big milestone for OpenRadio / FMDX.org, we're glad you're a part of it!</p>
+                        <p>This is a big milestone for OpenRadio / FMDX.org, we're glad you're a part of it!</p>
         <?php
     }
 };

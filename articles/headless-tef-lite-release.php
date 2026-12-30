@@ -11,20 +11,20 @@ $article = new class extends Article {
 
     public function body() {
         ?>
-                        <p class="text-left">We know you have been guessing what the new TEF might be. We think it's been brewed to perfection and now it's time for the TEF to see the sunlight for the first time.</p>
+                        <p>We know you have been guessing what the new TEF might be. We think it's been brewed to perfection and now it's time for the TEF to see the sunlight for the first time.</p>
 
-                        <h3 class="color-main">Headless TEF Lite</h3>
-                        <p class="text-left">Headless TEF lite is a stripped-down version of the original Headless TEF tuner. It includes only the core components needed for reliable performance.<br>
+                        <h3>Headless TEF Lite</h3>
+                        <p>Headless TEF lite is a stripped-down version of the original Headless TEF tuner. It includes only the core components needed for reliable performance.<br>
                         There’s a single combined AM/FM antenna input, and no support for expansion modules (hats).<br>
                         The input filtering is a bit simpler than in the full version, but still more than good enough for most use cases.</p>
 
                         <img src="https://i.imgur.com/QL3hw4Z.png" style="max-width: 90%; margin: auto;" alt="Headless TEF Lite">
 
-                        <p class="text-left">Because it's cheaper to produce, the Headless TEF lite lets us offer an affordable option for people who want to get started with setting up their own radio servers.<br>
+                        <p>Because it's cheaper to produce, the Headless TEF lite lets us offer an affordable option for people who want to get started with setting up their own radio servers.<br>
                         It’s a practical choice for anyone who doesn’t need all the extras and just wants something that works.</p>
-                        <p class="text-left">One notable thing is that this is the smallest TEF ever released, at only <strong>55 x 25 mm</strong> (2.16 x 0.99 in) - this is even smaller than RTL-SDR for example!</p>
+                        <p>One notable thing is that this is the smallest TEF ever released, at only <strong>55 x 25 mm</strong> (2.16 x 0.99 in) - this is even smaller than RTL-SDR for example!</p>
 
-                        <h3 class="color-main">Specifications</h3>
+                        <h3>Specifications</h3>
                         <table style="margin: auto;" class="text-left">
                             <thead>
                                 <tr class="color-main">
@@ -56,20 +56,20 @@ $article = new class extends Article {
                             </tbody>
                         </table>
 
-                        <h3 class="color-main">Where to get one?</h3>
-                        <p class="text-left">The first few units will be available on our Discord's marketplace for you to buy. The expected sale price is around 50€ + shipping from EU, however this may vary by seller.<br>
+                        <h3>Where to get one?</h3>
+                        <p>The first few units will be available on our Discord's marketplace for you to buy. The expected sale price is around 50€ + shipping from EU, however this may vary by seller.<br>
                         These devices are also much easier to build.</p>
-                        <p class="text-left">There are currently no 3D enclosures. If you design one, we might reward you! However, we will make a separate announcement for this.</p>
+                        <p>There are currently no 3D enclosures. If you design one, we might reward you! However, we will make a separate announcement for this.</p>
                         
-                        <h3 class="color-main">How can I build one?</h3>
-                        <p class="text-left">You can find the entire repository on our <a href="https://github.com/FMDX-org/headless-tef-lite" target="_blank" class="color-main">GitHub page by clicking here</a>.</p>
+                        <h3>How can I build one?</h3>
+                        <p>You can find the entire repository on our <a href="https://github.com/FMDX-org/headless-tef-lite" target="_blank" class="color-main">GitHub page by clicking here</a>.</p>
 
-                        <h3 class="color-main">Need a demo?</h3>
-                        <p class="text-left">We have a FM-DX Webserver instance running a Headless TEF Lite already. <a href="http://tef2.noobish.eu:42070" target="_blank" class="color-main">Try it out here</a>!</p>
+                        <h3>Need a demo?</h3>
+                        <p>We have a FM-DX Webserver instance running a Headless TEF Lite already. <a href="http://tef2.noobish.eu:42070" target="_blank" class="color-main">Try it out here</a>!</p>
 
                         <br>
                         <img src="/img/logo.png" width="100" alt="OpenRadio Logo">
-                        <p>If you have any feedback (positive or negative), please let us know through our Discord server or via e-mail to founders!</p>
+                        <p class="text-center">If you have any feedback (positive or negative), please let us know through our Discord server or via e-mail to founders!</p>
         <?php
     }
 };
