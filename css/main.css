@@ -8,6 +8,8 @@
 
     --color-1: #25272e;
     --color-2: #2e4940;
+
+    scrollbar-color: var(--color-main) var(--color-1);
 }
 
 * {

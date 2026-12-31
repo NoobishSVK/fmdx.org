@@ -1,0 +1,35 @@
+diff --git a/src/Controllers/Tuner/TEF668X/TEF668X.cpp b/src/Controllers/Tuner/TEF668X/TEF668X.cpp
+index 92e17c5..f68d4c3 100644
+--- a/src/Controllers/Tuner/TEF668X/TEF668X.cpp
++++ b/src/Controllers/Tuner/TEF668X/TEF668X.cpp
+@@ -66,16 +66,28 @@ TEF668X::start()
+ 
+     if (this->readState() == STATE_IDLE)
+     {
+-#if TUNER_TEF668X_REF_CLOCK == 0
++#if TUNER_TEF668X_REF_CLOCK == 0 && defined(ARDUINO_ARCH_ESP32)
++        /* The PE5PVB board has a voltage divider on this pin, which tells
++           the crystal. Same limits as in the TEF6686_ESP32 firmware. */
++        const int level = analogRead(TUNER_TEF668X_PIN_REF_CLOCK);
++        const uint32_t refClock = level < 300 ? 9216000 :
++                                  level > 750 && level < 1350 ? 12000000 :
++                                  level > 1950 && level < 2550 ? 55466670 :
++                                  4000000;
++        /* 55 MHz comes from an oscillator on these boards, not from a crystal */
++        const uint16_t refType = refClock == 55466670;
++#elif TUNER_TEF668X_REF_CLOCK == 0
+         const bool clockSelect = digitalRead(TUNER_TEF668X_PIN_REF_CLOCK);
+         const uint32_t refClock = clockSelect ? 4000000 : 9216000;
++        const uint16_t refType = 0;
+ #else
+         const uint32_t refClock = TUNER_TEF668X_REF_CLOCK;
++        const uint16_t refType = 0;
+ #endif
+         i2c.write(MODULE_APPL, APPL_Set_ReferenceClock, 3,
+                   (uint16_t)((refClock) >> 16),
+                   (uint16_t)((refClock)),
+-                  (uint16_t)0x0000);
++                  refType);
+ 
+         i2c.write(MODULE_APPL, APPL_Activate, 1, 0x0001);
+         delay(100);

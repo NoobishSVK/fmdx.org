@@ -25,6 +25,7 @@ $menu = [
         'Spare parts' => '/projects/guide/spareparts.php',
     ],
     'Tools' => [
+        'Web Flasher' => '/projects/web-flasher.php',
         'Transmitter Map' => 'https://maps.fmdx.org',
     ],
 ];

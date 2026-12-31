@@ -117,3 +117,92 @@
         display: none !important;
     }
 }
+
+/* Box for extra info, also works as <details class="box"> */
+.box {
+    margin: 15px 0;
+    padding: 14px 20px;
+    border-radius: 15px;
+    background: var(--color-1);
+    text-align: left;
+}
+
+.box p {
+    margin: 0 0 12px;
+}
+
+.box p:last-child {
+    margin: 0;
+}
+
+.box summary {
+    cursor: pointer;
+}
+
+.box[open] summary {
+    margin-bottom: 12px;
+}
+
+/* <div class="box note"> with an icon and a <p> */
+.note {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.note > i {
+    width: 28px;
+    font-size: 22px;
+    text-align: center;
+    color: var(--color-main);
+}
+
+.note-error {
+    border: 2px solid var(--color-red);
+}
+
+.note-error > i {
+    color: var(--color-red);
+}
+
+/* <ol class="steps">, wrap the text of every <li> in a <span> */
+.steps {
+    display: grid;
+    gap: 8px;
+    margin: 0 0 20px;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+    text-align: left;
+}
+
+.steps li {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    padding: 14px 20px;
+    border-radius: 15px;
+    background: var(--color-1);
+    line-height: 1.4;
+    counter-increment: step;
+}
+
+.steps li::before {
+    content: counter(step);
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    background: var(--color-main);
+    color: var(--color-1);
+    font-weight: 700;
+}
+
+@media only screen and (max-width: 920px) {
+    .note, .steps li {
+        gap: 14px;
+        padding: 14px;
+    }
+}

@@ -42,3 +42,9 @@
     filter: none;
     background-color: var(--color-main-dark);
 }
+
+/* Quieter button next to a normal one */
+.btn-small.btn-second {
+    background-color: var(--color-main-dark);
+    color: var(--color-main);
+}

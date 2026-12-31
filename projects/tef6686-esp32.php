@@ -14,7 +14,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php';
                         <img src="/img/projects/tef_esp/tef6686_portable.jpg" width="80%" alt="TEF6686 portable version example">
                         <p class="text-left">Later on, Chinese hardware manufacturers have decided to use this open-source project to build their own tuners, which are now sold worldwide. The firmware is actively being developed by the FMDX community to this day.</p>
                         <br>
-                        <p>The current firmware version is <span class="color-main text-bold">v2.11</span>, with betas available on our Discord community server.</p>
+                        <p>The current firmware version is <span class="color-main text-bold">v3.0.0</span>, with betas available on our Discord community server.</p>
 
                         <a href="https://github.com/PE5PVB/TEF6686_ESP32/releases/" target="_blank"><button class="btn-small m-auto">Download latest firmware</button></a>
                         <br>

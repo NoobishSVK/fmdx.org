@@ -13,7 +13,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php';
 
                         <iframe width="560" height="315" src="https://www.youtube.com/embed/C_xd0h_HTuU?si=vGNeiB5VZHMpmnQE" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                         <br>
-                        <p>The current firmware version is <span class="color-main text-bold">v1.00</span>, with betas available on our Discord community server.</p>
+                        <p>The current firmware version is <span class="color-main text-bold">v1.10</span>, with betas available on our Discord community server.</p>
 
                         <a href="https://github.com/PE5PVB/SI4684-DAB-Receiver/releases/" target="_blank"><button class="btn-small m-auto">Download latest firmware</button></a>
                         <br>

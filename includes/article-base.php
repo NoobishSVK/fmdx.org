@@ -79,7 +79,7 @@ abstract class Article {
 // Draws previews of the newest articles (sorted by $date), skipping $offset. Returns the total article count.
 function draw_latest_articles(int $limit = 5, int $offset = 0): int {
     $articles = $dates = [];
-    foreach (glob(__DIR__ . '/../articles/*.php') as $path) {
+    foreach (glob(__DIR__ . '/../articles/[!_]*.php') as $path) { // names starting with _ are drafts
         include $path;
         $slug = basename($path, '.php');
         $articles[$slug] = $article;
