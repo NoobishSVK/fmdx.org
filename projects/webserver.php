@@ -2,7 +2,7 @@
 $pageTitle = 'FM-DX Webserver';
 include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php';
 ?>
-                    <div class="panel panel-big text-center" style="padding: 30px 50px;">
+                    <div class="panel panel-big text-center panel-page">
                         <h2>FM-DX Webserver</h2>
                         <p class="text-left">FM-DX Webserver, an innovative project by <a href="/founders.php" class="text-bold color-main">Marek Farkaš (Noobish)</a>, enables users to remotely connect to other users’ receivers and explore their frequency bands as if they were on-site.</p>
                         <p class="text-left">A server map is available at <a href="https://servers.fmdx.org" target="_blank" class="color-main">servers.fmdx.org</a>, where you can view all the public servers hosted by community members.

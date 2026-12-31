@@ -2,7 +2,7 @@
 $pageTitle = 'ESP32 DAB+ Receiver';
 include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php';
 ?>
-                    <div class="panel panel-big text-center" style="padding: 30px 50px;">
+                    <div class="panel panel-big text-center panel-page">
                         <h2>ESP32 DAB+ Receiver</h2>
                         <p class="text-left">The ESP32 DAB tuner, developed by <a href="/founders.php" class="text-bold color-main">Sjef Verhoeven (PE5PVB)</a>, is a DAB+ receiver created for the 60th VRZA Radio Camp Week 2024. </p>
                         <p class="text-left">At its core, the tuner utilizes the Skyworks SI4684 receiving chip, which is equipped with an in-house DAB+ firmware. The system is managed by an ESP32 microcontroller, offering a robust and versatile control platform.</p>

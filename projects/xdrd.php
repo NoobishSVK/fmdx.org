@@ -2,7 +2,7 @@
 $pageTitle = 'xdrd (XDR daemon)';
 include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php';
 ?>
-                    <div class="panel panel-big text-center" style="padding: 30px 50px;">
+                    <div class="panel panel-big text-center panel-page">
                         <h2>xdrd (XDR daemon)</h2>
                         <p class="text-left">xdrd, or XDR Daemon, is a TCP server developed by <a href="/founders.php" class="text-bold color-main">Konrad Kosmatka (kkonradpl)</a> and Mateusz Walkowiak (Hyper DX), which enables connecting a receiver to a network.
 

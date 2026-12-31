@@ -2,7 +2,7 @@
 $pageTitle = 'Our Mission';
 include 'includes/header.php';
 ?>
-                    <div class="panel panel-big text-center" style="padding: 30px 50px;">
+                    <div class="panel panel-big text-center panel-page">
                         <h2>Our mission</h2>
 
                         <p class="text-left">Our community firmly believes in the <span class="text-bold">freedom of DXing</span>, ensuring that it remains accessible to all enthusiasts.

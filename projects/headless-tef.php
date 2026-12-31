@@ -2,7 +2,7 @@
 $pageTitle = 'Headless TEF Tuner';
 include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php';
 ?>
-                    <div class="panel panel-big text-center" style="padding: 30px 50px;">
+                    <div class="panel panel-big text-center panel-page">
                         <h2>Headless TEF Tuner</h2>
                         <p class="text-left">We're excited to announce a new project from our community: a small FM tuner based on the NXP TEF668x chip and STM32 with a custom board. This tuner can be controlled remotely from your computer, features two antenna connectors, and transmits audio through a single USB cable.</p>
                         <p class="text-left">Best of all, it's fully compatible with <a href="/projects/xdr-gtk.php">XDR-GTK</a> and <a href="/projects/webserver.php">FM-DX Webserver</a>.</p>

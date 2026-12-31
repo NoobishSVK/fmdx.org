@@ -21,7 +21,7 @@ $tabs = [ // file => icon, badge
     'spareparts.php' => ['screwdriver-wrench', $count['spare_part'] ?? 0],
 ];
 ?>
-                    <div class="panel panel-big text-center guide">
+                    <div class="panel panel-big text-center panel-page guide">
                         <h2><?= $pageTitle ?></h2>
                         <nav class="guide-tabs" aria-label="Guide sections">
                             <?php foreach ($menu['Guide'] as $label => $url): [$icon, $badge] = $tabs[basename($url)]; ?>

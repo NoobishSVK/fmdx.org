@@ -2,7 +2,7 @@
 $pageTitle = 'Founders';
 include 'includes/header.php';
 ?>
-                    <div class="panel panel-big text-center" style="padding: 30px 50px;">
+                    <div class="panel panel-big text-center panel-page">
                         <h2>Founders</h2>
                         
                         <p>We proudly present the main people behind the FMDX project, so you can get to know us more or contact us in case of questions.<br>

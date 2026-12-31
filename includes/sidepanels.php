@@ -75,6 +75,9 @@ $muf = get_muf();
             <a href="https://fmlist.org" target="_blank"><img src="http://fmlist.org/favicon.ico" width="14" height="14" alt="FMLIST Logo"> FMLIST <span class="color-gray text-small">fmlist.org</span></a>
         </p>
         <p class="m-5">
+            <a href="https://radiodx.pl" target="_blank"><img src="https://radiodx.pl/wp-content/uploads/2026/01/cropped-favicon-150x150.png" width="14" height="14" alt="FMLIST Logo"> RadioDX.pl - DX Hunters <span class="color-gray text-small">radioddx.pl</span></a>
+        </p>
+        <p class="m-5">
             <a href="https://dx.cz" target="_blank">🇨🇿 Czechoslovak DX Club <span class="color-gray text-small">dx.cz</span></a>
         </p>
         <p class="m-5">

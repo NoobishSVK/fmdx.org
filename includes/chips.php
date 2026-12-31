@@ -12,7 +12,7 @@ shuffle($projects);
 ?>
 
 <section class="panel mission-banner chips">
-    <h2>Explore our projects!</h2>
+    <h2>Explore our projects</h2>
     <div class="chips-projects">
         <?php foreach (array_slice($projects, 0, 3) as [$icon, $name, $description, $url]): ?>
         <a <?= $url ? "href=\"$url\"" : 'class="disabled" aria-disabled="true"' ?>>
@@ -26,8 +26,10 @@ shuffle($projects);
     </div>
 </section>
 
+<?php include __DIR__ . '/references.php'; ?>
+
 <section class="panel mission-banner chips">
-    <h2>Join our community!</h2>
+    <h2>Join our community</h2>
     <div class="chips-join">
         <i class="fa-brands fa-discord text-big color-main"></i>
         <p class="m-0">It's free! You will also receive info about updates even faster!<br>

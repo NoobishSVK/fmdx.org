@@ -5,10 +5,20 @@
     backdrop-filter: blur(5px);
 }
 
-/* TEF guide: product rollouts */
-.guide {
-    padding: 30px 50px;
+/* Text pages. The line height adds the rest: 19px visible above and below the heading, like in the side panels */
+.panel-page {
+    padding: 6px 50px 30px;
 }
+
+.panel-page > h2 {
+    margin: 0;
+}
+
+.panel-page > h2 + * {
+    margin-top: 0;
+}
+
+/* TEF guide: product rollouts */
 
 .guide .guide-tabs { /* also undoes the navbar look of every <nav> */
     display: grid;
@@ -156,7 +166,7 @@
 
 @media only screen and (max-width: 920px) {
     .guide {
-        padding: 15px;
+        padding: 6px 15px 15px;
     }
     .guide .guide-tabs {
         grid-template-columns: 1fr 1fr;
@@ -210,14 +220,91 @@
     text-decoration: none;
 }
 
+/* Homepage logo slider */
+.references-slider {
+    display: flex;
+    margin: 10px -25px 0;
+}
+
+.references-slider button {
+    flex: 0 0 32px;
+    padding: 0;
+    border: 0;
+    border-radius: 15px;
+    background: none;
+    color: var(--color-main);
+    font-size: 20px;
+    cursor: pointer;
+    transition: 0.35s background-color ease;
+}
+
+.references-slider button:hover {
+    background-color: rgba(255, 255, 255, 0.07);
+}
+
+.references ul {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    overflow: hidden;
+    touch-action: pan-y; /* sideways swipes are handled in main.js */
+}
+
+.references li {
+    flex: 0 0 calc(100% / 3);
+    padding: 0 5px;
+    text-align: center;
+}
+
+.references a {
+    display: block;
+    height: 100%;
+    padding: 15px;
+    border-radius: 15px;
+    transition: 0.35s background-color ease;
+}
+
+.references a:hover {
+    background-color: rgba(255, 255, 255, 0.07);
+    text-decoration: none;
+}
+
+.references-logo {
+    display: block;
+    width: 100%;
+    max-width: 200px; /* so wide logos do not outgrow the others */
+    height: 90px;
+    margin: 0 auto 10px;
+    object-fit: contain;
+}
+
+.references span img {
+    vertical-align: -2px;
+    margin-right: 4px;
+}
+
+@media only screen and (max-width: 920px) {
+    .references li {
+        flex-basis: 50%;
+    }
+    .references a {
+        padding: 15px 5px;
+    }
+}
+
 /* Projects + Discord sections under the homepage news */
-.chips {
+.panel.chips { /* .panel beats the .mission-banner padding */
     margin-top: 20px;
+    padding-top: 10px;
+    padding-bottom: 10px;
 }
 
 .chips h2 {
     margin: 0;
-    font-size: 22px;
+    font-size: 26px;
     font-weight: 500;
     text-transform: uppercase;
     text-align: center;
@@ -227,7 +314,7 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 10px;
-    margin: 10px -15px -15px; /* item text lines up with the heading */
+    margin: 10px -15px 0; /* item text lines up with the heading */
 }
 
 .chips-projects a {
@@ -267,7 +354,7 @@
     display: flex;
     align-items: center;
     gap: 30px;
-    margin-top: 20px;
+    margin: 10px 0;
 }
 
 .chips-join p {
@@ -278,7 +365,6 @@
     .chips-projects {
         grid-template-columns: 1fr;
         gap: 0;
-        margin-bottom: 0;
     }
     .chips-join {
         flex-direction: column;

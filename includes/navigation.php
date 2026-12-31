@@ -24,9 +24,8 @@ $menu = [
         'Accessories' => '/projects/guide/accessories.php',
         'Spare parts' => '/projects/guide/spareparts.php',
     ],
-    'Miscellaneous' => [
+    'Tools' => [
         'Transmitter Map' => 'https://maps.fmdx.org',
-        'Blog' => 'https://pl.fmdx.org',
     ],
 ];
 

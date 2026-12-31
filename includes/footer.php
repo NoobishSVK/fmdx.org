@@ -30,9 +30,9 @@
                         <?= menu_links($community) ?>
                     </ul>
 
-                    <h4>Miscellaneous</h4>
+                    <h4>Tools</h4>
                     <ul>
-                        <?= menu_links($menu['Miscellaneous']) ?>
+                        <?= menu_links($menu['Tools']) ?>
                     </ul> 
                 </div>
 

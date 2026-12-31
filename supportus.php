@@ -3,7 +3,7 @@ $pageTitle = 'Support us';
 include_once $_SERVER['DOCUMENT_ROOT'] . '/includes/tools/bmac.php';
 include 'includes/header.php';
 ?>
-                    <div class="panel panel-big text-center" style="padding: 30px 50px;">
+                    <div class="panel panel-big text-center panel-page">
                         <h2>Support us!</h2>
 
                         <p class="text-left">We can bring you more free projects & updates thanks to your generosity. Finances donates to the FMDX.org project are being used strictly for FMDX.org itself and its projects.</p>

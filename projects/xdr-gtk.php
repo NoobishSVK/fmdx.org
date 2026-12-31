@@ -2,7 +2,7 @@
 $pageTitle = 'XDR-GTK';
 include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php';
 ?>
-                    <div class="panel panel-big text-center" style="padding: 30px 50px;">
+                    <div class="panel panel-big text-center panel-page">
                         <h2>XDR-GTK</h2>
                         <p class="text-left">XDR-GTK is a versatile, cross-platform application developed by <a href="/founders.php" class="text-bold color-main">Konrad Kosmatka (kkonradpl)</a> and Mateusz Walkowiak (Hyper DX). Designed for use with the XDR-F1HD radio tuner equipped with the XDR-I2C modification, it also supports TEF-6686 tuners. 
 
