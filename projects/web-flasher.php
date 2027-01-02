@@ -1,7 +1,9 @@
 <?php
 // Our own builds of FM-DX Tuner, which has no releases, per chip. If a file is missing, FM-DX Tuner is not offered for that chip.
 $builds = [
-    // Commit 1d42b75, tef-headless preset, board GENERIC_F072CBTX (USB: None). Needs STM32duino 2.x and TinyUSB 0.18.0: newer TinyUSB has no sound.
+    // AmateurAudioDude/FM-DX-Tuner, branch aad3-project, commit bacbcab + data/firmware/headless-tef.patch (internal clock, works without the 8 MHz crystal).
+    // Copy presets/tef-headless/* to the main folder, board GENERIC_F072CBTX (USB: None). Needs STM32duino 2.x and TinyUSB 0.18.0: newer TinyUSB has no sound.
+    // Build with -DPIN_WIRE_SDA=PB9 -DPIN_WIRE_SCL=PB8: the board's default I2C pins are wrong for the Headless TEF, it freezes with all LEDs on.
     'STM32' => '/data/firmware/headless-tef.bin',
     // Commit 1d42b75 + data/firmware/fm-dx-tuner-esp32.patch (detects all four crystals), default config, board ESP32 Dev Module
     // (package 3.3.13, Flash Mode: DIO), the .merged.bin
@@ -152,7 +154,8 @@ include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php';
                             </div>
 
                             <section data-step="device">
-                                <div class="box note note-error" id="fl-browser" hidden><i class="fa-solid fa-triangle-exclamation"></i><p>Please open this page in <strong>Chrome or Edge on a computer</strong>. The flasher doesn't work in Firefox, Safari or on phones.</p></div>
+                                <div class="box note note-error" id="fl-browser" hidden><i class="fa-solid fa-triangle-exclamation"></i><p>Please open this page in <strong>Chrome or Edge on a computer</strong>. The flasher doesn't work in Safari, old Firefox versions or on phones.</p></div>
+                                <div class="box note" id="fl-firefox" hidden><i class="fa-solid fa-circle-info"></i><p>In Firefox you can flash <strong>ESP32 radios</strong>, but a <strong>Headless TEF</strong> needs Chrome or Edge. If your radio doesn't respond on Windows, update its CH340 USB driver or use Chrome or Edge.</p></div>
                                 <h3 tabindex="-1">Choose your device</h3>
                                 <?php foreach ($devices as $type => $cards): ?>
                                 <h4><?= $type ?></h4>
@@ -328,7 +331,7 @@ include $_SERVER['DOCUMENT_ROOT'] . '/includes/header.php';
                         <ul class="text-left">
                             <li><strong>FM receivers:</strong> <a href="https://github.com/PE5PVB/TEF6686_ESP32" target="_blank" class="color-main">TEF6686_ESP32</a> by PE5PVB, straight from its GitHub releases.</li>
                             <li><strong>DAB receivers:</strong> <a href="https://github.com/PE5PVB/SI4684-DAB-Receiver" target="_blank" class="color-main">SI4684-DAB-Receiver</a> by PE5PVB, also from its GitHub releases.</li>
-                            <li><strong>Headless TEF receivers:</strong> <a href="https://github.com/kkonradpl/fm-dx-tuner" target="_blank" class="color-main">FM-DX Tuner</a> by Konrad Kosmatka, built from <a href="https://github.com/kkonradpl/fm-dx-tuner/tree/1d42b755e31796f0ebbbe8658ab90342ee8e9395" target="_blank" class="color-main">this source</a> with its <code>tef-headless</code> preset. It also runs on the portable FM receivers, there with its default settings and <a href="/data/firmware/fm-dx-tuner-esp32.patch" class="color-main">a small fix</a> that detects the right crystal.</li>
+                            <li><strong>Headless TEF receivers:</strong> <a href="https://github.com/kkonradpl/fm-dx-tuner" target="_blank" class="color-main">FM-DX Tuner</a> by Konrad Kosmatka, built from <a href="https://github.com/AmateurAudioDude/FM-DX-Tuner/tree/bacbcabdb939d02d57df07b60b6c9f8153e6daa0" target="_blank" class="color-main">the AAD3 version</a> by AmateurAudioDude with its <code>tef-headless</code> preset, the I2C pins set to PB9 (SDA) and PB8 (SCL), and <a href="/data/firmware/headless-tef.patch" class="color-main">a small change</a> so it also works without the 8 MHz crystal. The portable FM receivers use <a href="https://github.com/kkonradpl/fm-dx-tuner/tree/1d42b755e31796f0ebbbe8658ab90342ee8e9395" target="_blank" class="color-main">the original source</a> with its default settings and <a href="/data/firmware/fm-dx-tuner-esp32.patch" class="color-main">a small fix</a> that detects the right crystal.</li>
                         </ul>
                         <hr>
                         <?php $author = 'Marek Farkaš (Noobish)'; $donate = 'noobish'; include $_SERVER['DOCUMENT_ROOT'] . '/includes/author.php'; ?>

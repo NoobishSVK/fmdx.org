@@ -239,11 +239,11 @@ async function runEsp(port) {
             log('Restart failed: ' + error);
         }
     } catch (error) {
-        // Firefox takes an empty answer from some Windows drivers (CH340) for the end of the connection and drops all data.
+        // Firefox takes an empty answer from older CH340 Windows drivers (3.9, fixed in 4.0, bugzilla 2053974) for the end of the connection and drops all data.
         // The library gives up reading then, although the port is still there.
         if (!touched && !(error instanceof UserError) && !transport.readLoopActive && port.readable) {
             log(String(error));
-            throw new UserError("Your browser can't read from this radio's USB driver. This happens in Firefox with CH340 chips on Windows, your radio is fine. Open this page in Chrome or Edge and try again. Nothing was changed.");
+            throw new UserError("Your browser can't read from this radio's USB driver. This happens in Firefox with older CH340 drivers on Windows, your radio is fine. Open this page in Chrome or Edge, or update the CH340 driver to version 4 or newer, and try again. Nothing was changed.");
         }
         throw error;
     } finally {
@@ -323,8 +323,9 @@ function explain(error) {
         : 'The radio does not respond. Make sure it is switched on. If it still fails, your radio probably has a BOOT button: look for it, and choose "Yes" in the previous step.';
 }
 
-// Firefox has serial but no USB, and its serial fails with CH340 chips on Windows
-$('#fl-browser').prop('hidden', !!(navigator.usb && navigator.serial));
+// Firefox has serial (ESP32) but no USB (Headless TEF)
+$('#fl-browser').prop('hidden', !!navigator.serial);
+$('#fl-firefox').prop('hidden', !navigator.serial || !!navigator.usb);
 
 $root.on('click', '[data-device]', function () {
     device = this.dataset.device;

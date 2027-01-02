@@ -77,16 +77,19 @@ if (!$release || !is_string($file) || !preg_match($project['files'], $file)) fir
 $path = firmware_zip($release);
 if (!$path) firmware_fail(502, 'Could not download the firmware from GitHub.');
 
-$zip = new ZipArchive();
 $data = false;
-if ($zip->open($path) === true) {
-    // Most zips have one top folder, named after the release. Some have none.
-    for ($i = 0; $i < $zip->numFiles; $i++) {
-        if (preg_replace('~^[^/]+/~', '', $zip->getNameIndex($i), 1) === $file || $zip->getNameIndex($i) === $file) {
-            $data = $zip->getFromIndex($i);
-            break;
-        }
+try {
+    // PharData is always part of PHP, unlike ZipArchive. Most zips have one top folder, named after the release. Some have none.
+    $folders = [''];
+    foreach (new PharData($path) as $entry) if ($entry->isDir()) $folders[] = $entry->getFilename() . '/';
+    foreach ($folders as $folder) {
+        if (!is_file("phar://$path/$folder$file")) continue;
+        $data = file_get_contents("phar://$path/$folder$file");
+        break;
     }
+} catch (Throwable $error) {
+    error_log('Web flasher: ' . $error->getMessage());
+    firmware_fail(502, 'Could not read the firmware package.');
 }
 if ($data === false) firmware_fail(404, 'This release has no firmware for this radio.');
 

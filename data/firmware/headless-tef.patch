@@ -1,0 +1,30 @@
+diff --git a/presets/tef-headless/Config.hpp b/presets/tef-headless/Config.hpp
+index 86855ee..bda25c9 100644
+--- a/presets/tef-headless/Config.hpp
++++ b/presets/tef-headless/Config.hpp
+@@ -41,7 +41,7 @@
+    ----------------------------------------------------------------------- */
+ #define STM32_USB_ENABLED true
+ 
+-#define STM32_USE_INTERNAL_CLOCK false
++#define STM32_USE_INTERNAL_CLOCK true
+ /* ----------------------------------------------------------------------- */
+ 
+ 
+diff --git a/src/Platform/Stm32/Stm32.cpp b/src/Platform/Stm32/Stm32.cpp
+index e19939d..19503f2 100644
+--- a/src/Platform/Stm32/Stm32.cpp
++++ b/src/Platform/Stm32/Stm32.cpp
+@@ -85,10 +85,11 @@ extern "C" void
+ SystemClock_Config(void)
+ {
+     RCC_OscInitTypeDef RCC_OscInitStruct = {0};
+-    RCC_OscInitStruct.OscillatorType = (STM32_USE_INTERNAL_CLOCK ? RCC_OSCILLATORTYPE_HSI : RCC_OSCILLATORTYPE_HSE);
++    RCC_OscInitStruct.OscillatorType = (STM32_USE_INTERNAL_CLOCK ? RCC_OSCILLATORTYPE_HSI | RCC_OSCILLATORTYPE_HSI48 : RCC_OSCILLATORTYPE_HSE);
+ #if STM32_USE_INTERNAL_CLOCK
+     RCC_OscInitStruct.HSIState = RCC_HSI_ON;
+     RCC_OscInitStruct.HSICalibrationValue  = RCC_HSICALIBRATION_DEFAULT;
++    RCC_OscInitStruct.HSI48State = RCC_HSI48_ON; /* USB clock */
+ #else
+     RCC_OscInitStruct.HSEState = RCC_HSE_ON;
+ #endif

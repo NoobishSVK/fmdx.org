@@ -21,7 +21,7 @@ $article = new class extends Article {
                     <li><span>Choose the <strong>firmware</strong> you'd like to use.</span></li>
                     <li><span><strong>Connect</strong> it with a USB cable, and the flasher does the rest.</span></li>
                 </ol>
-                <div class="box note"><i class="fa-solid fa-computer"></i><p>You need <strong>Chrome or Edge on a computer</strong>. The flasher doesn't work in Firefox, Safari or on phones.</p></div>
+                <div class="box note"><i class="fa-solid fa-computer"></i><p>Use <strong>Chrome or Edge on a computer</strong>. Firefox works for ESP32 receivers too, but not for Headless TEFs. Safari and phones aren't supported.</p></div>
                 <a href="/projects/web-flasher.php"><button class="btn-small m-auto">Open the Web Flasher</button></a>
 
                 <h3>Features</h3>
